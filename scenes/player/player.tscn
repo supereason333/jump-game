@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://cx3yrp6oh5usv"]
+
+[ext_resource type="Script" uid="uid://dxptf6gee4m3p" path="res://scripts/player/player.gd" id="1_8afob"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_8afob"]
+friction = 0.5
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_x7p2l"]
+radius = 0.24
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_4rhad"]
+radius = 0.24
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_dphjl"]
+radius = 0.21622854
+
+[node name="Player" type="RigidBody3D" unique_id=548712658]
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+mass = 80.0
+physics_material_override = SubResource("PhysicsMaterial_8afob")
+script = ExtResource("1_8afob")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=492888872]
+shape = SubResource("CapsuleShape3D_x7p2l")
+
+[node name="Rotate" type="Node3D" parent="." unique_id=1529177019]
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Rotate" unique_id=775689481]
+mesh = SubResource("CapsuleMesh_4rhad")
+
+[node name="Tilt" type="Node3D" parent="Rotate" unique_id=651996199]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8001292, 0)
+
+[node name="Camera" type="Camera3D" parent="Rotate/Tilt" unique_id=553605979]
+unique_name_in_owner = true
+
+[node name="FloorDetector" type="Area3D" parent="." unique_id=521821718]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7951337, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FloorDetector" unique_id=686017661]
+shape = SubResource("SphereShape3D_dphjl")
