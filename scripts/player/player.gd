@@ -5,13 +5,21 @@ class_name Player
 @onready var cam_tilt:Node3D = $Rotate/Tilt
 @onready var camera:Camera3D = %Camera
 @onready var floor_detector:Area3D = $FloorDetector
+@onready var grapple_ray:RayCast3D = %GrappleRay
+@onready var grapple_cooldown_timer:Timer = $Timers/GrappleCooldown
+
+var hook_return:Node3D
+var hook_move_speed := 100.0
+var grappling := false
 
 var sens := 0.001
 var walk_speed := 10.0
 var sprint_speed := 15.0
 var response := 100.0
 var max_force := 6000.0
-var jump_impulse := 600
+var jump_impulse := 600.0
+var grapple_impulse := 2000.0
+var grapple_force := 1000.0
 
 var fly_thrust_force := 2000
 
@@ -21,7 +29,7 @@ var reset_pos:Vector2
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
-func _physics_process(_dt: float) -> void:
+func _physics_process(dt: float) -> void:
 	var input_dir := Input.get_vector("left", "right", "forward", "back")
 	if is_on_floor():
 		var target_speed := sprint_speed if Input.is_action_pressed("sprint") else walk_speed
@@ -53,12 +61,49 @@ func _physics_process(_dt: float) -> void:
 
 		apply_central_force(force)
 
+	if hook_return:
+		var dir := (global_position - hook_return.position).normalized()
+		hook_return.position += dir * hook_move_speed * dt
+		if hook_return.position.distance_squared_to(global_position) <= 3 * 3:
+			hook_return.hide()
+			hook_return = null
+
 func _unhandled_input(event: InputEvent) -> void:
 	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED: return
 	if event is InputEventMouseMotion:
 		cam_rotate.rotate(Vector3.UP, -event.screen_relative.x * sens)
 		cam_tilt.rotation.x -= event.screen_relative.y * sens
 		cam_tilt.rotation.x = clamp(cam_tilt.rotation.x, -PI/2, PI/2)
+	elif event.is_action_pressed("grapple") and grapple_cooldown_timer.is_stopped() and !grappling:
+		var collider = grapple_ray.get_collider()
+
+		if collider:
+			grapple_to(grapple_ray.get_collision_point(), true)
+
+		else:
+			grapple_to(grapple_ray.global_position + grapple_ray.global_basis.z * 100, false)
+
+func grapple_to(pos: Vector3, held: bool) -> void:
+	grappling = true
+	var hook:Node3D = $Hook
+	hook.show()
+	var dist_to := global_position.distance_to(pos)
+	var t := dist_to / hook_move_speed
+	await create_tween().tween_property(hook, "position", pos, t).finished
+	if held:
+
+		if Input.is_action_pressed("grapple"):
+			while Input.is_action_pressed("grapple"):
+				await get_tree().physics_frame
+				apply_central_force((pos - global_position).normalized() * grapple_force)
+		else:
+			apply_central_impulse((pos - global_position).normalized() * grapple_impulse)
+		await get_tree().create_timer(0.5).timeout
+	else:
+		pass
+	hook_return = hook
+	grapple_cooldown_timer.start()
+	grappling = false
 
 func is_on_floor() -> bool:
 	if floor_detector.get_overlapping_bodies().size() > 1:

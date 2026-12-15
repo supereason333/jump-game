@@ -14,6 +14,9 @@ radius = 0.24
 [sub_resource type="SphereShape3D" id="SphereShape3D_dphjl"]
 radius = 0.21622854
 
+[sub_resource type="BoxMesh" id="BoxMesh_8afob"]
+size = Vector3(0.5, 0.5, 0.5)
+
 [node name="Player" type="RigidBody3D" unique_id=548712658]
 axis_lock_angular_x = true
 axis_lock_angular_y = true
@@ -36,8 +39,21 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8001292, 0)
 [node name="Camera" type="Camera3D" parent="Rotate/Tilt" unique_id=553605979]
 unique_name_in_owner = true
 
+[node name="GrappleRay" type="RayCast3D" parent="Rotate/Tilt" unique_id=952995808]
+unique_name_in_owner = true
+target_position = Vector3(0, 0, -100)
+
 [node name="FloorDetector" type="Area3D" parent="." unique_id=521821718]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7951337, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="FloorDetector" unique_id=686017661]
 shape = SubResource("SphereShape3D_dphjl")
+
+[node name="Hook" type="MeshInstance3D" parent="." unique_id=800297305]
+top_level = true
+mesh = SubResource("BoxMesh_8afob")
+
+[node name="Timers" type="Node" parent="." unique_id=1088498013]
+
+[node name="GrappleCooldown" type="Timer" parent="Timers" unique_id=1601709177]
+one_shot = true
