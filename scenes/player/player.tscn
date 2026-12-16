@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cx3yrp6oh5usv"]
 
 [ext_resource type="Script" uid="uid://dxptf6gee4m3p" path="res://scripts/player/player.gd" id="1_8afob"]
+[ext_resource type="Script" uid="uid://ddm0cshrghslo" path="res://scripts/player/hud/hud.gd" id="2_dovo2"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_8afob"]
 friction = 0.5
@@ -58,3 +59,37 @@ mesh = SubResource("BoxMesh_8afob")
 
 [node name="GrappleCooldown" type="Timer" parent="Timers" unique_id=1601709177]
 one_shot = true
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1405881140]
+
+[node name="MarginContainer" type="MarginContainer" parent="UI" unique_id=894526165]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="HUD" type="Control" parent="UI/MarginContainer" unique_id=593309973]
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("2_dovo2")
+
+[node name="FuelIndicator" type="ProgressBar" parent="UI/MarginContainer/HUD" unique_id=395220737]
+custom_minimum_size = Vector2(20, 400)
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -13.5
+offset_right = 4.0
+offset_bottom = 13.5
+grow_vertical = 2
+mouse_filter = 2
+value = 30.0
+fill_mode = 3
+show_percentage = false

@@ -22,6 +22,8 @@ var grapple_impulse := 2000.0
 var grapple_force := 1000.0
 
 var fly_thrust_force := 2000
+var fly_fuel_max := 10.0
+var fly_fuel := fly_fuel_max
 
 var pos_reset_queued := false
 var reset_pos:Vector2
@@ -48,16 +50,24 @@ func _physics_process(dt: float) -> void:
 
 		if Input.is_action_just_pressed("jump"):
 			apply_central_impulse(global_basis.y * jump_impulse)
-	else:
+		if fly_fuel < fly_fuel_max:
+			fly_fuel = clamp(fly_fuel + dt, 0, fly_fuel_max)
+	elif fly_fuel > 0:
 		var force := Vector3 (
 			input_dir.x,
 			Input.get_axis("thrust_down", "thrust_up"),
 			input_dir.y
-		) * cam_rotate.global_basis.inverse()
-		if Input.is_action_pressed("sprint"):
-			force *= fly_thrust_force
-		else:
-			force *= fly_thrust_force * 0.5
+		)
+		if force:
+			force *= cam_rotate.global_basis.inverse()
+			if Input.is_action_pressed("sprint"):
+				force *= fly_thrust_force
+				fly_fuel = clamp(fly_fuel - dt, 0, fly_fuel_max)
+
+			else:
+				force *= fly_thrust_force * 0.5
+				fly_fuel = clamp(fly_fuel - dt * 0.5, 0, fly_fuel_max)
+
 
 		apply_central_force(force)
 
