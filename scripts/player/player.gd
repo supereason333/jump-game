@@ -22,7 +22,7 @@ var grapple_impulse := 2000.0
 var grapple_force := 1000.0
 
 var fly_thrust_force := 2000
-var fly_fuel_max := 10.0
+var fly_fuel_max := 2.0
 var fly_fuel := fly_fuel_max
 
 var pos_reset_queued := false
@@ -74,7 +74,7 @@ func _physics_process(dt: float) -> void:
 	if hook_return:
 		var dir := (global_position - hook_return.position).normalized()
 		hook_return.position += dir * hook_move_speed * dt
-		if hook_return.position.distance_squared_to(global_position) <= 3 * 3:
+		if hook_return.position.distance_squared_to(global_position) <= 1:
 			hook_return.hide()
 			hook_return = null
 
@@ -91,24 +91,19 @@ func _unhandled_input(event: InputEvent) -> void:
 			grapple_to(grapple_ray.get_collision_point(), true)
 
 		else:
-			grapple_to(grapple_ray.global_position + grapple_ray.global_basis.z * 100, false)
+			grapple_to(grapple_ray.global_position - grapple_ray.global_basis.z * 100, false)
 
 func grapple_to(pos: Vector3, held: bool) -> void:
 	grappling = true
 	var hook:Node3D = $Hook
 	hook.show()
+	hook.position = global_position
 	var dist_to := global_position.distance_to(pos)
 	var t := dist_to / hook_move_speed
 	await create_tween().tween_property(hook, "position", pos, t).finished
 	if held:
-
-		if Input.is_action_pressed("grapple"):
-			while Input.is_action_pressed("grapple"):
-				await get_tree().physics_frame
-				apply_central_force((pos - global_position).normalized() * grapple_force)
-		else:
-			apply_central_impulse((pos - global_position).normalized() * grapple_impulse)
-		await get_tree().create_timer(0.5).timeout
+		apply_central_impulse((pos - global_position).normalized() * grapple_impulse)
+		await get_tree().create_timer(0.3).timeout
 	else:
 		pass
 	hook_return = hook

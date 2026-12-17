@@ -15,31 +15,35 @@ func generate_level(_seed:int) -> void:
 	var rand := RandomNumberGenerator.new()
 	rand.seed = _seed
 	var height := roof.position.y
-	var reached := 10.0
-	while reached < height - 20:
+	var y := 10.0
+	while y < height - 20:
 		var diff := rand.randf_range(3, 5)
-		reached += diff
-		var meshinstance := MeshInstance3D.new()
-		var offset := Vector3.FORWARD.rotated(Vector3.UP, rand.randf_range(0, TAU)) * rand.randf_range(0, radius)
-		meshinstance.position = Vector3(
-			offset.x,
-			reached,
-			offset.z
-		)
-		meshinstance.rotation.y = rand.randf_range(0, TAU)
-		var platform_size := Vector3(
-			rand.randf_range(3, 6),
-			rand.randf_range(2, 4),
-			rand.randf_range(3, 6)
-		)
-		var mesh := BoxMesh.new()
-		mesh.size = platform_size
-		meshinstance.mesh = mesh
-		platforms.add_child(meshinstance)
-		var static_body := StaticBody3D.new()
-		var shape := BoxShape3D.new()
-		var collision_shape := CollisionShape3D.new()
-		shape.size = platform_size
-		collision_shape.shape = shape
-		meshinstance.add_child.call_deferred(static_body)
-		static_body.add_child.call_deferred(collision_shape)
+		y += diff
+
+		for p in randi_range(1, 3):
+			var r := radius * sqrt(rand.randf())
+			var theta := rand.randf_range(0, TAU)
+			var offset := Vector2(0, -1).rotated(theta) * r
+			var meshinstance := MeshInstance3D.new()
+			meshinstance.position = Vector3(
+				offset.x,
+				y,
+				offset.y
+			)
+			meshinstance.rotation.y = rand.randf_range(0, TAU)
+			var platform_size := Vector3(
+				rand.randf_range(3, 6),
+				rand.randf_range(2, 4),
+				rand.randf_range(3, 6)
+			)
+			var mesh := BoxMesh.new()
+			mesh.size = platform_size
+			meshinstance.mesh = mesh
+			platforms.add_child(meshinstance)
+			var static_body := StaticBody3D.new()
+			var shape := BoxShape3D.new()
+			var collision_shape := CollisionShape3D.new()
+			shape.size = platform_size
+			collision_shape.shape = shape
+			meshinstance.add_child.call_deferred(static_body)
+			static_body.add_child.call_deferred(collision_shape)
