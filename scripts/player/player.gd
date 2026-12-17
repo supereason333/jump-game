@@ -33,6 +33,8 @@ func _ready() -> void:
 
 func _physics_process(dt: float) -> void:
 	var input_dir := Input.get_vector("left", "right", "forward", "back")
+	if position.y > Global.max_height:
+		Global.max_height = position.y
 	if is_on_floor():
 		var target_speed := sprint_speed if Input.is_action_pressed("sprint") else walk_speed
 		var target_velocity := Vector3 (

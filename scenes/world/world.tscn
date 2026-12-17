@@ -98,6 +98,8 @@ metadata/_edit_group_ = true
 metadata/_edit_lock_ = true
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Walls" unique_id=1659282863]
+physics_interpolation_mode = 1
+top_level = true
 
 [node name="WallMesh" type="MeshInstance3D" parent="Walls" unique_id=147860514]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.001541853, -0.004294038, 0.0019469261)

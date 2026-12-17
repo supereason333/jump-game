@@ -14,6 +14,10 @@ config/name="jump game"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Global="*uid://xf1j6rgq7xr8"
+
 [display]
 
 window/size/viewport_width=1920

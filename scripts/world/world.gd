@@ -7,16 +7,15 @@ class_name World
 var radius:float
 
 func _ready() -> void:
-	roof.position.y = 200
+	roof.position.y = Global.world_height
 	radius = $Walls/WallMesh.mesh.top_radius
 	generate_level(1234)
 
 func generate_level(_seed:int) -> void:
 	var rand := RandomNumberGenerator.new()
 	rand.seed = _seed
-	var height := roof.position.y
 	var y := 10.0
-	while y < height - 20:
+	while y < Global.world_height - 20:
 		var diff := rand.randf_range(3, 5)
 		y += diff
 

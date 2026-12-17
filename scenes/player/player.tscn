@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dxptf6gee4m3p" path="res://scripts/player/player.gd" id="1_8afob"]
 [ext_resource type="Script" uid="uid://ddm0cshrghslo" path="res://scripts/player/hud/hud.gd" id="2_dovo2"]
+[ext_resource type="Script" uid="uid://dbk415be6esfm" path="res://scripts/player/hud/height_meter.gd" id="3_gmlin"]
+[ext_resource type="Script" uid="uid://d1atjokeufvtu" path="res://scripts/player/hud/height_disp_draw.gd" id="4_lvxji"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_8afob"]
 friction = 0.5
@@ -61,6 +63,7 @@ mesh = SubResource("BoxMesh_8afob")
 one_shot = true
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1405881140]
+physics_interpolation_mode = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="UI" unique_id=894526165]
 anchors_preset = 15
@@ -93,3 +96,81 @@ mouse_filter = 2
 value = 30.0
 fill_mode = 3
 show_percentage = false
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/MarginContainer/HUD" unique_id=1424708888]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -20.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Spacer" type="Control" parent="UI/MarginContainer/HUD/VBoxContainer" unique_id=2132330619]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+
+[node name="HeightMeter" type="Control" parent="UI/MarginContainer/HUD/VBoxContainer" unique_id=1785391981]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+size_flags_vertical = 3
+script = ExtResource("3_gmlin")
+
+[node name="HeightDispDraw" type="Control" parent="UI/MarginContainer/HUD/VBoxContainer/HeightMeter" unique_id=210369703]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("4_lvxji")
+
+[node name="Left" type="Control" parent="UI/MarginContainer/HUD/VBoxContainer/HeightMeter" unique_id=1296372697]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = -15.0
+offset_right = -15.0
+grow_vertical = 2
+
+[node name="MinHeight" type="Label" parent="UI/MarginContainer/HUD/VBoxContainer/HeightMeter/Left" unique_id=1205534215]
+layout_mode = 0
+offset_left = -29.0
+offset_top = 819.0
+offset_bottom = 842.0
+size_flags_vertical = 8
+text = "0 m"
+
+[node name="MaxHeight" type="Label" parent="UI/MarginContainer/HUD/VBoxContainer/HeightMeter/Left" unique_id=841001925]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -48.0
+offset_right = -1.0
+offset_bottom = 23.0
+grow_horizontal = 0
+size_flags_vertical = 0
+text = "100 m"
+
+[node name="Height" type="Label" parent="UI/MarginContainer/HUD/VBoxContainer/HeightMeter/Left" unique_id=1786121273]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = 398.0
+offset_right = 1.0
+offset_bottom = 421.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="Spacer2" type="Control" parent="UI/MarginContainer/HUD/VBoxContainer" unique_id=400706094]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+
+[connection signal="resized" from="UI/MarginContainer/HUD/VBoxContainer/HeightMeter" to="UI/MarginContainer/HUD/VBoxContainer/HeightMeter" method="_on_resized"]
+[connection signal="resized" from="UI/MarginContainer/HUD/VBoxContainer/HeightMeter/HeightDispDraw" to="UI/MarginContainer/HUD/VBoxContainer/HeightMeter/HeightDispDraw" method="_on_resized"]
