@@ -93,7 +93,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			grapple_to(grapple_ray.get_collision_point(), true)
 
 		else:
-			grapple_to(grapple_ray.global_position - grapple_ray.global_basis.z * 100, false)
+			grapple_to(grapple_ray.global_position - grapple_ray.global_basis.z * 30, false)
 
 func grapple_to(pos: Vector3, held: bool) -> void:
 	grappling = true
