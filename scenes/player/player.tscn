@@ -21,8 +21,8 @@ _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="Gradient" id="Gradient_0owmy"]
-offsets = PackedFloat32Array(0, 0.99722224)
-colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+offsets = PackedFloat32Array(0, 0.175, 0.99722224)
+colors = PackedColorArray(0.9763586, 1, 0.9677882, 1, 0.98239875, 1, 0.34282058, 0.96100277, 1, 0.82598543, 0.3039418, 0)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_dphjl"]
 radius = 0.21622854
@@ -82,13 +82,15 @@ mesh = ExtResource("2_p47bc")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27150297, -0.3459135, -1.417242)
 
 [node name="CooldownTimer" type="Timer" parent="Rotate/Tilt/Equipped/Gun" unique_id=1816272571]
+wait_time = 0.4
 one_shot = true
 
 [node name="Tracer" type="Trail3D" parent="Rotate/Tilt/Equipped/Gun" unique_id=1262588956]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8001292, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.89370924, 0.93648314, 0)
 top_level = true
-visible = false
-custom_aabb = AABB(-0.3, -0.3, -0.3, 0.6, 0.6, 0.6)
+custom_aabb = AABB(-0.05, -0.05, -0.05, 0.1, 0.1, 0.1)
+lifetime = 0.4
+width = 0.05
 width_curve = SubResource("Curve_75vfm")
 color_gradient = SubResource("Gradient_0owmy")
 

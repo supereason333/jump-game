@@ -10,6 +10,7 @@ var bullet_speed := 100.0
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:
 		if event.pressed and event.button_index == MOUSE_BUTTON_LEFT and cooldown_timer.is_stopped():
+			cooldown_timer.start()
 			shoot()
 
 func shoot() -> void:
@@ -17,8 +18,10 @@ func shoot() -> void:
 	var collider:Object = raycast.get_collider()
 	var point := raycast.get_collision_point()
 	var tracer = _tracer.duplicate()
+	var dist := tip.global_position.distance_to(point)
 	tracer.show()
 	tracer.position = tip.global_position
+	var t = dist / bullet_speed
 	add_child(tracer)
-	await create_tween().tween_property(tracer, "position", point, 0.3).finished
+	await create_tween().tween_property(tracer, "position", point, t).finished
 	tracer.queue_free()
