@@ -37,6 +37,45 @@ rings = 8
 shading_mode = 0
 albedo_color = Color(0.41, 0.41, 0.41, 1)
 
+[sub_resource type="Gradient" id="Gradient_75vfm"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.81632656, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_v5dby"]
+gradient = SubResource("Gradient_75vfm")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+metadata/_snap_enabled = true
+
+[sub_resource type="Gradient" id="Gradient_qek5x"]
+offsets = PackedFloat32Array(0.0058252425, 0.17864078, 0.784466, 1)
+colors = PackedColorArray(0.49019608, 0.49019608, 0.49019608, 0, 0.45505378, 0.45505378, 0.45505378, 0.59397584, 0.27000755, 0.27000755, 0.27000755, 0.5622549, 0.16862746, 0.16862746, 0.16862746, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_s7lmv"]
+gradient = SubResource("Gradient_qek5x")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_5gtgg"]
+emission_shape = 3
+emission_box_extents = Vector3(20, 20, 20)
+gravity = Vector3(0, 0, 0)
+color_ramp = SubResource("GradientTexture1D_s7lmv")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e1j03"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_f57xi"]
+material = SubResource("StandardMaterial3D_e1j03")
+radius = 0.1
+height = 0.2
+radial_segments = 4
+rings = 1
+
 [node name="Player" type="RigidBody3D" unique_id=548712658]
 axis_lock_angular_x = true
 axis_lock_angular_y = true
@@ -232,6 +271,28 @@ grow_vertical = 2
 [node name="Spacer2" type="Control" parent="UI/MarginContainer/HUD/VBoxContainer" unique_id=400706094]
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
+
+[node name="Crosshair" type="TextureRect" parent="UI/MarginContainer/HUD" unique_id=1617943097]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_v5dby")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=1634465382]
+amount = 300
+lifetime = 6.0
+process_material = SubResource("ParticleProcessMaterial_5gtgg")
+draw_pass_1 = SubResource("SphereMesh_f57xi")
 
 [connection signal="resized" from="UI/MarginContainer/HUD/VBoxContainer/HeightMeter" to="UI/MarginContainer/HUD/VBoxContainer/HeightMeter" method="_on_resized"]
 [connection signal="resized" from="UI/MarginContainer/HUD/VBoxContainer/HeightMeter/HeightDispDraw" to="UI/MarginContainer/HUD/VBoxContainer/HeightMeter/HeightDispDraw" method="_on_resized"]

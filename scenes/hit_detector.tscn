@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bsgeou5kcjv26"]
+
+[ext_resource type="Script" uid="uid://nuvjkxpet27w" path="res://scripts/hit_detector.gd" id="1_ing8x"]
+
+[node name="HitDetector" type="Area3D" unique_id=1247585274]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_ing8x")
+metadata/_custom_type_script = "uid://nuvjkxpet27w"

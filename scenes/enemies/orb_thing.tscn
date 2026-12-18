@@ -1,0 +1,206 @@
+[gd_scene format=3 uid="uid://bynjtiidybqg1"]
+
+[ext_resource type="Material" uid="uid://b37iccattgoj" path="res://resources/materials/translucent.tres" id="1_58qw1"]
+[ext_resource type="Material" uid="uid://c6ulerngh1nv4" path="res://resources/materials/2point.tres" id="1_ok1vj"]
+[ext_resource type="PackedScene" uid="uid://bsgeou5kcjv26" path="res://scenes/hit_detector.tscn" id="2_1kh4g"]
+[ext_resource type="Material" uid="uid://bov0qbfy2ryxs" path="res://resources/materials/3point.tres" id="4_f57xi"]
+[ext_resource type="Script" uid="uid://d3imjx0v1wijf" path="res://scripts/enemies/orb_thing/animation.gd" id="5_f57xi"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_75vfm"]
+radius = 0.7
+height = 1.4
+radial_segments = 4
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5qqp1"]
+metallic = 1.0
+roughness = 0.13
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_mvn7l"]
+points = PackedVector3Array(0, 0.5, 0, 0.5, 0, 0, 0, 0, -0.5, -0.5, 0, 0, 0, 0, 0.5, 0, -0.5, 0)
+
+[sub_resource type="TorusMesh" id="TorusMesh_0owmy"]
+inner_radius = 1.5
+outer_radius = 1.6
+rings = 8
+ring_segments = 3
+
+[sub_resource type="SphereMesh" id="SphereMesh_2r7vr"]
+radius = 0.4
+height = 0.8
+radial_segments = 4
+rings = 1
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ok1vj"]
+points = PackedVector3Array(0, 0.4, 0, 0.4, 0, 0, 0, 0, -0.4, -0.4, 0, 0, 0, 0, 0.4, 0, -0.4, 0)
+
+[sub_resource type="TorusMesh" id="TorusMesh_1kh4g"]
+material = ExtResource("1_58qw1")
+inner_radius = 0.8
+outer_radius = 0.9
+rings = 8
+ring_segments = 3
+
+[sub_resource type="SphereMesh" id="SphereMesh_qek5x"]
+radius = 0.2
+height = 0.4
+radial_segments = 4
+rings = 1
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_58qw1"]
+points = PackedVector3Array(0, 0.2, 0, 0.2, 0, 0, 0, 0, -0.2, -0.2, 0, 0, 0, 0, 0.2, 0, -0.2, 0)
+
+[sub_resource type="TorusMesh" id="TorusMesh_f57xi"]
+inner_radius = 0.4
+outer_radius = 0.5
+rings = 8
+ring_segments = 3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v5dby"]
+albedo_color = Color(1, 0.4692142, 0.26104736, 1)
+metallic = 1.0
+
+[sub_resource type="TorusMesh" id="TorusMesh_bom10"]
+inner_radius = 0.3
+outer_radius = 0.4
+rings = 8
+ring_segments = 3
+
+[sub_resource type="TorusMesh" id="TorusMesh_e1j03"]
+inner_radius = 0.2
+outer_radius = 0.3
+rings = 8
+ring_segments = 3
+
+[sub_resource type="Curve" id="Curve_s7lmv"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.5142119, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Gradient" id="Gradient_f57xi"]
+colors = PackedColorArray(0.35725862, 0.47041887, 1, 0.8980392, 0.35686275, 0.47058824, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_bom10"]
+gradient = SubResource("Gradient_f57xi")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_e1j03"]
+emission_shape = 1
+emission_sphere_radius = 2.1
+gravity = Vector3(0, 6, 0)
+color_ramp = SubResource("GradientTexture1D_bom10")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gb53w"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_v5dby"]
+material = SubResource("StandardMaterial3D_gb53w")
+radius = 0.1
+height = 0.2
+radial_segments = 4
+rings = 1
+
+[sub_resource type="Gradient" id="Gradient_s7lmv"]
+offsets = PackedFloat32Array(0, 0.19805825, 0.41359222, 0.6893204, 0.86213595)
+colors = PackedColorArray(0.35725862, 0.47041887, 1, 0.8980392, 0.7262, 0.78145623, 1, 0.8980392, 0.6780695, 1, 0.5441053, 0.8980392, 1, 0.96959084, 0.42143965, 0.8980392, 1, 0.5110816, 0.15255982, 0.8980392)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_dlabj"]
+gradient = SubResource("Gradient_s7lmv")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_5qq27"]
+emission_shape = 1
+emission_sphere_radius = 0.3
+gravity = Vector3(0, -4, 0)
+color_ramp = SubResource("GradientTexture1D_dlabj")
+
+[node name="Enemy" type="RigidBody3D" unique_id=1441245717]
+mass = 30.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1005824734]
+mesh = SubResource("SphereMesh_75vfm")
+surface_material_override/0 = SubResource("StandardMaterial3D_5qqp1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=682400531]
+visible = false
+shape = SubResource("ConvexPolygonShape3D_mvn7l")
+
+[node name="Ring1" type="MeshInstance3D" parent="." unique_id=1622326495]
+transform = Transform3D(0.72375935, -0.42612937, -0.5427579, 0.5073638, 0.86173195, 1.512062e-08, 0.46771184, -0.27537572, 0.83988917, 0, 0, 0)
+mesh = SubResource("TorusMesh_0owmy")
+surface_material_override/0 = ExtResource("1_58qw1")
+
+[node name="Rotate" type="Node3D" parent="Ring1" unique_id=1177468972]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ring1/Rotate" unique_id=110416426]
+transform = Transform3D(1.0000001, -1.4901161e-08, 0, -4.4703484e-08, 1.0000001, 2.9802322e-08, 2.9802322e-08, -2.9802322e-08, 1.0000001, 1.4520572, -8.940697e-08, 5.9604645e-08)
+mesh = SubResource("SphereMesh_2r7vr")
+surface_material_override/0 = ExtResource("1_ok1vj")
+
+[node name="HitDetector" parent="Ring1/Rotate" unique_id=1247585274 instance=ExtResource("2_1kh4g")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ring1/Rotate/HitDetector" unique_id=1337017694]
+transform = Transform3D(1.0000001, -1.4901161e-08, 2.9802322e-08, -5.9604645e-08, 1.0000001, 4.4703484e-08, 5.9604645e-08, -5.9604645e-08, 1.0000002, 1.4520574, -1.7881393e-07, 1.1920929e-07)
+shape = SubResource("ConvexPolygonShape3D_ok1vj")
+
+[node name="Ring2" type="MeshInstance3D" parent="." unique_id=354900606]
+transform = Transform3D(-0.73628134, 0.2645663, 0.6228119, 0.20837659, 0.9643203, -0.1632962, -0.6437928, 0.009547576, -0.7651402, 0, 0, 0)
+mesh = SubResource("TorusMesh_1kh4g")
+
+[node name="Rotate" type="Node3D" parent="Ring2" unique_id=1055778881]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ring2/Rotate" unique_id=1960387850]
+transform = Transform3D(1, 7.916242e-09, 5.9604645e-08, 9.313226e-10, 1, 5.5879354e-09, 2.9802322e-08, -2.3283064e-09, 1.0000001, 0.8297952, 9.313226e-10, -5.9604645e-08)
+mesh = SubResource("SphereMesh_qek5x")
+surface_material_override/0 = ExtResource("4_f57xi")
+
+[node name="HitDetector" parent="Ring2/Rotate/MeshInstance3D" unique_id=994973653 instance=ExtResource("2_1kh4g")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ring2/Rotate/MeshInstance3D/HitDetector" unique_id=198440420]
+transform = Transform3D(0.99999976, 2.3283064e-09, 2.9802322e-08, -2.6542693e-08, 0.99999964, 3.5390258e-08, 0, 7.124618e-08, 1, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_58qw1")
+
+[node name="Bottom" type="MeshInstance3D" parent="." unique_id=265602403]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.47247517, 0)
+mesh = SubResource("TorusMesh_f57xi")
+surface_material_override/0 = SubResource("StandardMaterial3D_v5dby")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Bottom" unique_id=252501549]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.20412801, 0)
+mesh = SubResource("TorusMesh_bom10")
+surface_material_override/0 = SubResource("StandardMaterial3D_v5dby")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Bottom/MeshInstance3D5" unique_id=2013034935]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.20412801, 0)
+mesh = SubResource("TorusMesh_e1j03")
+surface_material_override/0 = SubResource("StandardMaterial3D_v5dby")
+
+[node name="HitDetector" parent="." unique_id=634045175 instance=ExtResource("2_1kh4g")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitDetector" unique_id=1361972371]
+visible = false
+shape = SubResource("ConvexPolygonShape3D_mvn7l")
+
+[node name="Animation" type="Node" parent="." unique_id=927241306 node_paths=PackedStringArray("ring1", "ring1_rotate", "ring2", "ring2_rotate", "halo1", "halo2", "halo3")]
+script = ExtResource("5_f57xi")
+ring1 = NodePath("../Ring1")
+ring1_rotate = NodePath("../Ring1/Rotate")
+ring2 = NodePath("../Ring2")
+ring2_rotate = NodePath("../Ring2/Rotate")
+halo1 = NodePath("../Bottom")
+halo2 = NodePath("../Bottom/MeshInstance3D5")
+halo3 = NodePath("../Bottom/MeshInstance3D5/MeshInstance3D5")
+halo_curve = SubResource("Curve_s7lmv")
+
+[node name="TeleportParticles" type="GPUParticles3D" parent="." unique_id=1467144381]
+emitting = false
+amount = 50
+lifetime = 0.6
+process_material = SubResource("ParticleProcessMaterial_e1j03")
+draw_pass_1 = SubResource("SphereMesh_v5dby")
+
+[node name="BottomParticles" type="GPUParticles3D" parent="." unique_id=1607537819]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.663107, 0)
+amount = 10
+lifetime = 0.6
+process_material = SubResource("ParticleProcessMaterial_5qq27")
+draw_pass_1 = SubResource("SphereMesh_v5dby")

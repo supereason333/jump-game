@@ -3,23 +3,27 @@
 [ext_resource type="Script" uid="uid://cxefnyp1op1aw" path="res://scripts/world/world.gd" id="1_1fp7r"]
 [ext_resource type="PackedScene" uid="uid://cx3yrp6oh5usv" path="res://scenes/player/player.tscn" id="1_dphjl"]
 [ext_resource type="Script" uid="uid://daeplptkftqj4" path="res://scripts/world/walls.gd" id="2_sl2e5"]
+[ext_resource type="Texture2D" uid="uid://bibhmbgcreixe" path="res://assets/panorama.png" id="2_v5dby"]
+[ext_resource type="PackedScene" uid="uid://bynjtiidybqg1" path="res://scenes/enemies/orb_thing.tscn" id="4_6m72w"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4rhad"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_t5ptc"]
+panorama = ExtResource("2_v5dby")
 
-[sub_resource type="Sky" id="Sky_dphjl"]
-sky_material = SubResource("ProceduralSkyMaterial_4rhad")
+[sub_resource type="Sky" id="Sky_t5ptc"]
+sky_material = SubResource("PanoramaSkyMaterial_t5ptc")
 
 [sub_resource type="Environment" id="Environment_sl2e5"]
-background_mode = 1
+background_mode = 2
 background_color = Color(0.49023438, 0.49023438, 0.49023438, 1)
-sky = SubResource("Sky_dphjl")
+sky = SubResource("Sky_t5ptc")
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
 tonemap_mode = 2
 ssao_enabled = true
 fog_enabled = true
 fog_light_color = Color(0, 0, 0, 1)
 fog_density = 0.08
+fog_sky_affect = 0.0
 
 [sub_resource type="BoxMesh" id="BoxMesh_4rhad"]
 
@@ -51,6 +55,9 @@ seamless = true
 albedo_texture = SubResource("NoiseTexture2D_bq33v")
 uv1_scale = Vector3(1, 2, 1)
 texture_filter = 0
+
+[sub_resource type="QuadMesh" id="QuadMesh_bq33v"]
+size = Vector2(25, 25)
 
 [node name="World" type="Node3D" unique_id=1453615696]
 script = ExtResource("1_1fp7r")
@@ -116,4 +123,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -100, 0)
 mesh = SubResource("CylinderMesh_dphjl")
 surface_material_override/0 = SubResource("StandardMaterial3D_1fp7r")
 
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Walls" unique_id=622572786]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 149.87471, 0)
+mesh = SubResource("QuadMesh_bq33v")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Walls" unique_id=1064331948]
+transform = Transform3D(1, 0, 0, 0, 1.3113416e-07, 1, 0, -1, 1.3113416e-07, 0, -149.875, 0)
+mesh = SubResource("QuadMesh_bq33v")
+
 [node name="Platforms" type="Node3D" parent="." unique_id=1350688118]
+
+[node name="Enemy" parent="." unique_id=1441245717 instance=ExtResource("4_6m72w")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.133907, 0)
