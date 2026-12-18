@@ -1,12 +1,24 @@
 extends RigidBody3D
 class_name Player
 
+signal health_changed(health:int)
+
 @onready var cam_rotate:Node3D = $Rotate
 @onready var cam_tilt:Node3D = $Rotate/Tilt
 @onready var camera:Camera3D = %Camera
 @onready var floor_detector:Area3D = $FloorDetector
 @onready var grapple_ray:RayCast3D = %GrappleRay
 @onready var grapple_cooldown_timer:Timer = $Timers/GrappleCooldown
+@onready var storm_overlay:ColorRect = %StormOverlay
+@onready var damage_shader:ColorRect = %DamageShader
+@onready var storm_damage_timer:Timer = $Timers/StormDamageTimer
+
+var health := 5:
+	set(value):
+		var new := clampi(value, 0, 5)
+		if new == health: return
+		health = new
+		health_changed.emit(new)
 
 var hook_return:Node3D
 var hook_move_speed := 100.0
@@ -28,15 +40,38 @@ var fly_fuel := fly_fuel_max
 var pos_reset_queued := false
 var reset_pos:Vector2
 
+var storm_amount := 0.0
+
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _physics_process(dt: float) -> void:
 	var input_dir := Input.get_vector("left", "right", "forward", "back")
+
+	# set global height stuff
 	if position.y > Global.max_height:
 		Global.max_height = position.y
 		if Global.max_height - Global.storm_max_dist > Global.storm_height:
 			Global.storm_height = position.y - Global.storm_max_dist
+
+	# storm damage stuff
+	if position.y <= Global.storm_height:
+		if storm_amount < 1:
+			storm_amount += dt * 0.4
+			storm_overlay.modulate.a = storm_amount * 0.3
+			damage_shader.material.set_shader_parameter(&"damage", storm_amount * 0.5)
+		else:
+			if storm_damage_timer.is_stopped():
+				storm_damage_timer.start()
+	elif storm_amount > 0:
+		storm_amount -= dt * 0.6
+		storm_amount = clamp(storm_amount,0 , 1)
+		storm_overlay.modulate.a = storm_amount * 0.3
+		damage_shader.material.set_shader_parameter(&"damage", storm_amount * 0.5)
+		if !storm_damage_timer.is_stopped():
+			storm_damage_timer.stop()
+
+	# main movement
 	if is_on_floor():
 		var target_speed := sprint_speed if Input.is_action_pressed("sprint") else walk_speed
 		var target_velocity := Vector3 (
@@ -130,3 +165,6 @@ func is_on_floor() -> bool:
 	if floor_detector.get_overlapping_bodies().size() > 1:
 		return true
 	return false
+
+func damage() -> void:
+	health -= 1

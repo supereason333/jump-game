@@ -6,9 +6,39 @@
 [ext_resource type="ArrayMesh" uid="uid://dtpkogj8ukf27" path="res://assets/sniper.obj" id="2_p47bc"]
 [ext_resource type="Script" uid="uid://dbk415be6esfm" path="res://scripts/player/hud/height_meter.gd" id="3_gmlin"]
 [ext_resource type="Script" uid="uid://d1atjokeufvtu" path="res://scripts/player/hud/height_disp_draw.gd" id="4_lvxji"]
+[ext_resource type="PackedScene" uid="uid://dgt5moucpi662" path="res://scenes/player/life_disp.tscn" id="7_0owmy"]
+[ext_resource type="Texture2D" uid="uid://b2fbt0ra2n11r" path="res://assets/screenshot.png" id="8_5gtgg"]
+[ext_resource type="Script" uid="uid://cclloj5destng" path="res://scripts/player/hud/healthbar.gd" id="8_je7p5"]
+[ext_resource type="Shader" uid="uid://c6th2lgq66l5" path="res://resources/shader.gdshader" id="8_qek5x"]
+[ext_resource type="Shader" uid="uid://d4hhsecnnre1q" path="res://resources/damage_shader.gdshader" id="10_h17s1"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_8afob"]
 friction = 0.5
+
+[sub_resource type="Gradient" id="Gradient_qek5x"]
+offsets = PackedFloat32Array(0.0058252425, 0.17864078, 0.784466, 1)
+colors = PackedColorArray(0.49019608, 0.49019608, 0.49019608, 0, 0.45505378, 0.45505378, 0.45505378, 0.59397584, 0.27000755, 0.27000755, 0.27000755, 0.5622549, 0.16862746, 0.16862746, 0.16862746, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_s7lmv"]
+gradient = SubResource("Gradient_qek5x")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_5gtgg"]
+emission_shape = 3
+emission_box_extents = Vector3(20, 20, 20)
+gravity = Vector3(0, 0, 0)
+color_ramp = SubResource("GradientTexture1D_s7lmv")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e1j03"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_f57xi"]
+material = SubResource("StandardMaterial3D_e1j03")
+radius = 0.1
+height = 0.2
+radial_segments = 4
+rings = 1
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_x7p2l"]
 radius = 0.35
@@ -37,6 +67,13 @@ rings = 8
 shading_mode = 0
 albedo_color = Color(0.41, 0.41, 0.41, 1)
 
+[sub_resource type="Curve" id="Curve_j2gmx"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_1yooq"]
+colors = PackedColorArray(1, 1, 1, 1, 0.5078125, 0.5078125, 0.5078125, 0)
+
 [sub_resource type="Gradient" id="Gradient_75vfm"]
 interpolation_mode = 1
 offsets = PackedFloat32Array(0, 0.81632656, 1)
@@ -51,30 +88,30 @@ fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.5, 0)
 metadata/_snap_enabled = true
 
-[sub_resource type="Gradient" id="Gradient_qek5x"]
-offsets = PackedFloat32Array(0.0058252425, 0.17864078, 0.784466, 1)
-colors = PackedColorArray(0.49019608, 0.49019608, 0.49019608, 0, 0.45505378, 0.45505378, 0.45505378, 0.59397584, 0.27000755, 0.27000755, 0.27000755, 0.5622549, 0.16862746, 0.16862746, 0.16862746, 0)
+[sub_resource type="ViewportTexture" id="ViewportTexture_0owmy"]
+viewport_path = NodePath("UI/LifeHeartRender")
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_s7lmv"]
-gradient = SubResource("Gradient_qek5x")
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qek5x"]
+shader = ExtResource("8_qek5x")
+shader_parameter/enabled = true
+shader_parameter/dithering = true
+shader_parameter/colors = 12
+shader_parameter/dither_size = 4
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_5gtgg"]
-emission_shape = 3
-emission_box_extents = Vector3(20, 20, 20)
-gravity = Vector3(0, 0, 0)
-color_ramp = SubResource("GradientTexture1D_s7lmv")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e1j03"]
-transparency = 1
-shading_mode = 0
-vertex_color_use_as_albedo = true
-
-[sub_resource type="SphereMesh" id="SphereMesh_f57xi"]
-material = SubResource("StandardMaterial3D_e1j03")
-radius = 0.1
-height = 0.2
-radial_segments = 4
-rings = 1
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bq33v"]
+shader = ExtResource("10_h17s1")
+shader_parameter/damage = 0.0
+shader_parameter/damage_color = Color(0.65, 0, 0.02, 1)
+shader_parameter/vignette_softness = 1.0
+shader_parameter/vignette_darken = 0.882000041895
+shader_parameter/noise_scale = 8.22400036689
+shader_parameter/noise_speed = 0.25
+shader_parameter/edge_noise = 0.498000023655
+shader_parameter/crack_strength = 0.6290000298775
+shader_parameter/distortion = 0.0230000010925
+shader_parameter/desaturation = 0.7850000372875
+shader_parameter/pulse_speed = 2.338000111055
+shader_parameter/pulse_strength = 0.09600000456
 
 [node name="Player" type="RigidBody3D" unique_id=548712658]
 axis_lock_angular_x = true
@@ -83,6 +120,12 @@ axis_lock_angular_z = true
 mass = 80.0
 physics_material_override = SubResource("PhysicsMaterial_8afob")
 script = ExtResource("1_8afob")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=1634465382]
+amount = 300
+lifetime = 6.0
+process_material = SubResource("ParticleProcessMaterial_5gtgg")
+draw_pass_1 = SubResource("SphereMesh_f57xi")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=492888872]
 shape = SubResource("CapsuleShape3D_x7p2l")
@@ -142,19 +185,50 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7951337, 0)
 shape = SubResource("SphereShape3D_dphjl")
 
 [node name="Hook" type="MeshInstance3D" parent="." unique_id=800297305]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46682477, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46682477, 1.220087, -0.56752443)
 top_level = true
 visible = false
 mesh = SubResource("SphereMesh_75vfm")
 surface_material_override/0 = SubResource("StandardMaterial3D_p47bc")
+
+[node name="Trail3D" type="Trail3D" parent="Hook" unique_id=900538076]
+custom_aabb = AABB(-0.1, -0.1, -0.1, 0.2, 0.2, 0.2)
+width = 0.1
+width_curve = SubResource("Curve_j2gmx")
+color_gradient = SubResource("Gradient_1yooq")
 
 [node name="Timers" type="Node" parent="." unique_id=1088498013]
 
 [node name="GrappleCooldown" type="Timer" parent="Timers" unique_id=1601709177]
 one_shot = true
 
+[node name="StormDamageTimer" type="Timer" parent="Timers" unique_id=1229996326]
+one_shot = true
+
+[node name="StormOverlay" type="CanvasLayer" parent="." unique_id=445646540]
+
+[node name="StormOverlay" type="ColorRect" parent="StormOverlay" unique_id=1328165913]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.38476563, 0, 0.006035447, 1)
+
 [node name="UI" type="CanvasLayer" parent="." unique_id=1405881140]
 physics_interpolation_mode = 2
+
+[node name="LifeHeartRender" type="SubViewport" parent="UI" unique_id=351807695]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(128, 128)
+render_target_update_mode = 4
+
+[node name="LifeDisp" parent="UI/LifeHeartRender" unique_id=977111052 instance=ExtResource("7_0owmy")]
 
 [node name="MarginContainer" type="MarginContainer" parent="UI" unique_id=894526165]
 anchors_preset = 15
@@ -301,12 +375,67 @@ grow_vertical = 2
 mouse_filter = 2
 texture = SubResource("GradientTexture2D_v5dby")
 
-[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=1634465382]
-amount = 300
-lifetime = 6.0
-process_material = SubResource("ParticleProcessMaterial_5gtgg")
-draw_pass_1 = SubResource("SphereMesh_f57xi")
+[node name="Healthbar" type="HBoxContainer" parent="UI/MarginContainer/HUD" unique_id=736281420]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("8_je7p5")
 
+[node name="1" type="TextureRect" parent="UI/MarginContainer/HUD/Healthbar" unique_id=851343168]
+layout_mode = 2
+texture = SubResource("ViewportTexture_0owmy")
+
+[node name="2" type="TextureRect" parent="UI/MarginContainer/HUD/Healthbar" unique_id=891963554]
+layout_mode = 2
+texture = SubResource("ViewportTexture_0owmy")
+
+[node name="3" type="TextureRect" parent="UI/MarginContainer/HUD/Healthbar" unique_id=618420047]
+layout_mode = 2
+texture = SubResource("ViewportTexture_0owmy")
+
+[node name="4" type="TextureRect" parent="UI/MarginContainer/HUD/Healthbar" unique_id=1765692159]
+layout_mode = 2
+texture = SubResource("ViewportTexture_0owmy")
+
+[node name="5" type="TextureRect" parent="UI/MarginContainer/HUD/Healthbar" unique_id=1871103447]
+layout_mode = 2
+texture = SubResource("ViewportTexture_0owmy")
+
+[node name="Shaders" type="CanvasLayer" parent="." unique_id=2052487401]
+
+[node name="Screenshot" type="Sprite2D" parent="Shaders" unique_id=459842500]
+visible = false
+position = Vector2(933, 516)
+texture = ExtResource("8_5gtgg")
+metadata/_edit_lock_ = true
+
+[node name="Shader" type="ColorRect" parent="Shaders" unique_id=417590813]
+material = SubResource("ShaderMaterial_qek5x")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+metadata/_edit_lock_ = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Shaders" unique_id=177712549]
+
+[node name="DamageShader" type="ColorRect" parent="Shaders/CanvasLayer" unique_id=1761002832]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_bq33v")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+metadata/_edit_use_anchors_ = true
+metadata/_edit_lock_ = true
+
+[connection signal="health_changed" from="." to="UI/MarginContainer/HUD/Healthbar" method="_on_player_health_changed"]
+[connection signal="timeout" from="Timers/StormDamageTimer" to="." method="damage"]
 [connection signal="resized" from="UI/MarginContainer/HUD/VBoxContainer/HeightMeter" to="UI/MarginContainer/HUD/VBoxContainer/HeightMeter" method="_on_resized"]
 [connection signal="resized" from="UI/MarginContainer/HUD/VBoxContainer/HeightMeter/HeightDispDraw" to="UI/MarginContainer/HUD/VBoxContainer/HeightMeter/HeightDispDraw" method="_on_resized"]
 [connection signal="resized" from="UI/MarginContainer/HUD/VBoxContainer/HeightMeter/HeightMax" to="UI/MarginContainer/HUD/VBoxContainer/HeightMeter/HeightMax" method="_on_resized"]
