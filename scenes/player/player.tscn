@@ -16,18 +16,13 @@ radius = 0.35
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_4rhad"]
 radius = 0.24
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_1fp7r"]
-top_radius = 0.01
-bottom_radius = 0.01
-height = 1.0
-radial_segments = 4
-rings = 0
+[sub_resource type="Curve" id="Curve_75vfm"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6m72w"]
-transparency = 1
-shading_mode = 0
-albedo_color = Color(1, 1, 1, 0.35686275)
-proximity_fade_distance = 16.5
+[sub_resource type="Gradient" id="Gradient_0owmy"]
+offsets = PackedFloat32Array(0, 0.99722224)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_dphjl"]
 radius = 0.21622854
@@ -89,14 +84,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27150297, -0.3459135, -1.41
 [node name="CooldownTimer" type="Timer" parent="Rotate/Tilt/Equipped/Gun" unique_id=1816272571]
 one_shot = true
 
-[node name="Tracer" type="Node3D" parent="Rotate/Tilt/Equipped/Gun" unique_id=1565080613]
+[node name="Tracer" type="Trail3D" parent="Rotate/Tilt/Equipped/Gun" unique_id=1262588956]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8001292, 0)
 top_level = true
-
-[node name="Tracer" type="MeshInstance3D" parent="Rotate/Tilt/Equipped/Gun/Tracer" unique_id=1511368937]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
-mesh = SubResource("CylinderMesh_1fp7r")
-surface_material_override/0 = SubResource("StandardMaterial3D_6m72w")
+visible = false
+custom_aabb = AABB(-0.3, -0.3, -0.3, 0.6, 0.6, 0.6)
+width_curve = SubResource("Curve_75vfm")
+color_gradient = SubResource("Gradient_0owmy")
 
 [node name="FloorDetector" type="Area3D" parent="." unique_id=521821718]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7951337, 0)

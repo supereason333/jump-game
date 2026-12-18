@@ -17,11 +17,8 @@ func shoot() -> void:
 	var collider:Object = raycast.get_collider()
 	var point := raycast.get_collision_point()
 	var tracer = _tracer.duplicate()
-	var dist := tip.global_position.distance_to(point)
-	tracer.position = (point + tip.global_position) / 2
 	tracer.show()
-	tracer.scale.z = dist
+	tracer.position = tip.global_position
 	add_child(tracer)
-	tracer.look_at(point)
-	await get_tree().create_timer(0.05).timeout
+	await create_tween().tween_property(tracer, "position", point, 0.3).finished
 	tracer.queue_free()
