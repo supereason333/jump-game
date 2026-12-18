@@ -4,6 +4,7 @@ extends Control
 @onready var disp_label:Label = $Left/Height
 @onready var indicator:Control = $HeightDispDraw
 @onready var height_max_indicator:Control = $HeightMax
+@onready var fail_depth_indicator:ColorRect = $FailDepth
 
 var move_limits := 0.0
 var player:Player
@@ -28,6 +29,7 @@ func _process(_delta: float) -> void:
 		return
 	indicator.position.y = size.y - clamp(player.position.y / Global.world_height * size.y, 0, size.y)
 	height_max_indicator.position.y = size.y - clamp(Global.max_height / Global.world_height * size.y, 0, size.y)
+	fail_depth_indicator.size.y = clamp(Global.storm_height / Global.world_height * size.y, 0, size.y)
 	disp_label.position.y = size.y - clamp(player.position.y / Global.world_height * size.y + disp_label_y, move_limits * 2, size.y - move_limits)
 	disp_label.text = "%0.1f m" % player.position.y
 

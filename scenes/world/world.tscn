@@ -5,6 +5,9 @@
 [ext_resource type="Script" uid="uid://daeplptkftqj4" path="res://scripts/world/walls.gd" id="2_sl2e5"]
 [ext_resource type="Texture2D" uid="uid://bibhmbgcreixe" path="res://assets/panorama.png" id="2_v5dby"]
 [ext_resource type="PackedScene" uid="uid://bynjtiidybqg1" path="res://scenes/enemies/orb_thing.tscn" id="4_6m72w"]
+[ext_resource type="Material" uid="uid://c4t22ln32ey08" path="res://resources/materials/translucent_red.tres" id="6_j2gmx"]
+[ext_resource type="Script" uid="uid://oc2xxqldwo31" path="res://scripts/world/danger_marker.gd" id="7_1yooq"]
+[ext_resource type="Material" uid="uid://dx0h868j4mwbg" path="res://resources/materials/1moint.tres" id="8_gb53w"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_t5ptc"]
 panorama = ExtResource("2_v5dby")
@@ -58,6 +61,15 @@ texture_filter = 0
 
 [sub_resource type="QuadMesh" id="QuadMesh_bq33v"]
 size = Vector2(25, 25)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_75vfm"]
+material = ExtResource("6_j2gmx")
+size = Vector2(20, 20)
+
+[sub_resource type="TorusMesh" id="TorusMesh_vpqc0"]
+inner_radius = 9.9
+outer_radius = 10.1
+rings = 16
 
 [node name="World" type="Node3D" unique_id=1453615696]
 script = ExtResource("1_1fp7r")
@@ -134,4 +146,17 @@ mesh = SubResource("QuadMesh_bq33v")
 [node name="Platforms" type="Node3D" parent="." unique_id=1350688118]
 
 [node name="Enemy" parent="." unique_id=1441245717 instance=ExtResource("4_6m72w")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.133907, 0)
+
+[node name="DangerMarker" type="MeshInstance3D" parent="." unique_id=477810938]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.310851, 0)
+visible = false
+mesh = SubResource("PlaneMesh_75vfm")
+script = ExtResource("7_1yooq")
+
+[node name="DangerMarker" type="MeshInstance3D" parent="DangerMarker" unique_id=1005876846]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("PlaneMesh_75vfm")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="DangerMarker" unique_id=316894233]
+mesh = SubResource("TorusMesh_vpqc0")
+surface_material_override/0 = ExtResource("8_gb53w")

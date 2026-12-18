@@ -16,6 +16,10 @@ func _unhandled_input(event: InputEvent) -> void:
 func shoot() -> void:
 	raycast.force_raycast_update()
 	var collider:Object = raycast.get_collider()
+
+	if collider is HitDetector:
+		print(collider)
+
 	var point := raycast.get_collision_point()
 	var tracer = _tracer.duplicate()
 	var dist := tip.global_position.distance_to(point)

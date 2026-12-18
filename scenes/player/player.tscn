@@ -112,6 +112,8 @@ script = ExtResource("2_75vfm")
 unique_name_in_owner = true
 visible = false
 target_position = Vector3(0, 0, -200)
+collision_mask = 3
+collide_with_areas = true
 
 [node name="Sniper" type="MeshInstance3D" parent="Rotate/Tilt/Equipped/Gun" unique_id=270979508]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.27063882, -0.40701824, -0.68243647)
@@ -205,6 +207,17 @@ custom_minimum_size = Vector2(20, 0)
 layout_mode = 2
 size_flags_vertical = 3
 script = ExtResource("3_gmlin")
+
+[node name="FailDepth" type="ColorRect" parent="UI/MarginContainer/HUD/VBoxContainer/HeightMeter" unique_id=1952420241]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -300.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(1, 0, 0.015686275, 0.5411765)
 
 [node name="HeightDispDraw" type="Control" parent="UI/MarginContainer/HUD/VBoxContainer/HeightMeter" unique_id=210369703]
 layout_mode = 1
