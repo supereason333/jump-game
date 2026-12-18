@@ -18,7 +18,7 @@ var sprint_speed := 15.0
 var response := 100.0
 var max_force := 6000.0
 var jump_impulse := 600.0
-var grapple_impulse := 2000.0
+var grapple_impulse := 20.0
 var grapple_force := 1000.0
 
 var fly_thrust_force := 2000
@@ -90,12 +90,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		var collider = grapple_ray.get_collider()
 
 		if collider:
-			grapple_to(grapple_ray.get_collision_point(), true)
+			grapple_to(grapple_ray.get_collision_point(), collider)
 
 		else:
-			grapple_to(grapple_ray.global_position - grapple_ray.global_basis.z * 30, false)
+			grapple_to(grapple_ray.global_position - grapple_ray.global_basis.z * 30, null)
 
-func grapple_to(pos: Vector3, held: bool) -> void:
+func grapple_to(pos: Vector3, held: Node3D) -> void:
 	grappling = true
 	var hook:Node3D = $Hook
 	hook.show()
@@ -104,7 +104,19 @@ func grapple_to(pos: Vector3, held: bool) -> void:
 	var t := dist_to / hook_move_speed
 	await create_tween().tween_property(hook, "position", pos, t).finished
 	if held:
-		apply_central_impulse((pos - global_position).normalized() * grapple_impulse)
+		var inv_m_player := 1.0 / mass
+		var inv_m_target := 0.0
+		var dir := (pos - global_position).normalized()
+
+		if held is RigidBody3D:
+			inv_m_target = 1.0 / held.mass
+
+		var j := grapple_impulse / (inv_m_player + inv_m_target)
+
+		apply_central_impulse(dir * j)
+
+		if held is RigidBody3D:
+			held.apply_impulse(-dir * j, held.to_local(pos))
 		await get_tree().create_timer(0.3).timeout
 	else:
 		pass
