@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cx3yrp6oh5usv"]
 
 [ext_resource type="Script" uid="uid://dxptf6gee4m3p" path="res://scripts/player/player.gd" id="1_8afob"]
+[ext_resource type="Script" uid="uid://vbd74pxnmwos" path="res://scenes/player/gun.gd" id="2_75vfm"]
 [ext_resource type="Script" uid="uid://ddm0cshrghslo" path="res://scripts/player/hud/hud.gd" id="2_dovo2"]
 [ext_resource type="ArrayMesh" uid="uid://dtpkogj8ukf27" path="res://assets/sniper.obj" id="2_p47bc"]
 [ext_resource type="Script" uid="uid://dbk415be6esfm" path="res://scripts/player/hud/height_meter.gd" id="3_gmlin"]
@@ -15,11 +16,31 @@ radius = 0.35
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_4rhad"]
 radius = 0.24
 
+[sub_resource type="CylinderMesh" id="CylinderMesh_1fp7r"]
+top_radius = 0.01
+bottom_radius = 0.01
+height = 1.0
+radial_segments = 4
+rings = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6m72w"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 1, 1, 0.35686275)
+proximity_fade_distance = 16.5
+
 [sub_resource type="SphereShape3D" id="SphereShape3D_dphjl"]
 radius = 0.21622854
 
-[sub_resource type="BoxMesh" id="BoxMesh_8afob"]
-size = Vector3(0.5, 0.5, 0.5)
+[sub_resource type="SphereMesh" id="SphereMesh_75vfm"]
+radius = 0.1
+height = 0.2
+radial_segments = 16
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p47bc"]
+shading_mode = 0
+albedo_color = Color(0.41, 0.41, 0.41, 1)
 
 [node name="Player" type="RigidBody3D" unique_id=548712658]
 axis_lock_angular_x = true
@@ -48,14 +69,34 @@ unique_name_in_owner = true
 visible = false
 target_position = Vector3(0, 0, -30)
 
-[node name="ShootRay" type="RayCast3D" parent="Rotate/Tilt" unique_id=641992881]
+[node name="Equipped" type="Node3D" parent="Rotate/Tilt" unique_id=394755212]
+
+[node name="Gun" type="Node3D" parent="Rotate/Tilt/Equipped" unique_id=903210824]
+script = ExtResource("2_75vfm")
+
+[node name="ShootRay" type="RayCast3D" parent="Rotate/Tilt/Equipped/Gun" unique_id=641992881]
 unique_name_in_owner = true
 visible = false
 target_position = Vector3(0, 0, -200)
 
-[node name="Sniper" type="MeshInstance3D" parent="Rotate/Tilt" unique_id=270979508]
+[node name="Sniper" type="MeshInstance3D" parent="Rotate/Tilt/Equipped/Gun" unique_id=270979508]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.27063882, -0.40701824, -0.68243647)
 mesh = ExtResource("2_p47bc")
+
+[node name="Tip" type="Node3D" parent="Rotate/Tilt/Equipped/Gun" unique_id=1778887820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27150297, -0.3459135, -1.417242)
+
+[node name="CooldownTimer" type="Timer" parent="Rotate/Tilt/Equipped/Gun" unique_id=1816272571]
+one_shot = true
+
+[node name="Tracer" type="Node3D" parent="Rotate/Tilt/Equipped/Gun" unique_id=1565080613]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8001292, 0)
+top_level = true
+
+[node name="Tracer" type="MeshInstance3D" parent="Rotate/Tilt/Equipped/Gun/Tracer" unique_id=1511368937]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("CylinderMesh_1fp7r")
+surface_material_override/0 = SubResource("StandardMaterial3D_6m72w")
 
 [node name="FloorDetector" type="Area3D" parent="." unique_id=521821718]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7951337, 0)
@@ -64,8 +105,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7951337, 0)
 shape = SubResource("SphereShape3D_dphjl")
 
 [node name="Hook" type="MeshInstance3D" parent="." unique_id=800297305]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46682477, 0, 0)
 top_level = true
-mesh = SubResource("BoxMesh_8afob")
+visible = false
+mesh = SubResource("SphereMesh_75vfm")
+surface_material_override/0 = SubResource("StandardMaterial3D_p47bc")
 
 [node name="Timers" type="Node" parent="." unique_id=1088498013]
 
