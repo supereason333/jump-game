@@ -19,6 +19,7 @@ var health := 5:
 		if new == health: return
 		health = new
 		health_changed.emit(new)
+		Global.health = health
 
 var hook_return:Node3D
 var hook_move_speed := 100.0
@@ -44,6 +45,7 @@ var storm_amount := 0.0
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	health = Global.health
 
 func _physics_process(dt: float) -> void:
 	var input_dir := Input.get_vector("left", "right", "forward", "back")

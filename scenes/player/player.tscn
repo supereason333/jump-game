@@ -123,6 +123,7 @@ shader_parameter/pulse_speed = 2.338000111055
 shader_parameter/pulse_strength = 0.09600000456
 
 [node name="Player" type="RigidBody3D" unique_id=548712658]
+collision_layer = 5
 axis_lock_angular_x = true
 axis_lock_angular_y = true
 axis_lock_angular_z = true
