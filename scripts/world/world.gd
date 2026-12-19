@@ -9,7 +9,7 @@ var radius:float
 func _ready() -> void:
 	roof.position.y = Global.world_height
 	radius = $Walls/WallMesh.mesh.top_radius
-	generate_level(1234)
+	generate_level(Global.world_seed)
 
 func generate_level(_seed:int) -> void:
 	var rand := RandomNumberGenerator.new()
