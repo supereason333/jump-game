@@ -11,7 +11,10 @@
 [ext_resource type="Texture2D" uid="uid://b2fbt0ra2n11r" path="res://assets/screenshot.png" id="8_5gtgg"]
 [ext_resource type="Script" uid="uid://cclloj5destng" path="res://scripts/player/hud/healthbar.gd" id="8_je7p5"]
 [ext_resource type="Shader" uid="uid://c6th2lgq66l5" path="res://resources/shader.gdshader" id="8_qek5x"]
+[ext_resource type="FontFile" uid="uid://d3b60bowpmv6x" path="res://assets/Stalinist_One/StalinistOne-Regular.ttf" id="9_ugbui"]
 [ext_resource type="Shader" uid="uid://d4hhsecnnre1q" path="res://resources/damage_shader.gdshader" id="10_h17s1"]
+[ext_resource type="Script" uid="uid://kxyqydhyg1rv" path="res://scripts/player/hud/info_box.gd" id="11_fcs02"]
+[ext_resource type="Script" uid="uid://d0id46dhvyl4d" path="res://scripts/player/pause_menu.gd" id="13_gx1jg"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_8afob"]
 friction = 0.5
@@ -83,6 +86,13 @@ point_count = 2
 [sub_resource type="Gradient" id="Gradient_1yooq"]
 colors = PackedColorArray(1, 1, 1, 1, 0.5078125, 0.5078125, 0.5078125, 0)
 
+[sub_resource type="LabelSettings" id="LabelSettings_m1ook"]
+font = ExtResource("9_ugbui")
+
+[sub_resource type="LabelSettings" id="LabelSettings_gaqd4"]
+font = ExtResource("9_ugbui")
+font_size = 24
+
 [sub_resource type="Gradient" id="Gradient_75vfm"]
 interpolation_mode = 1
 offsets = PackedFloat32Array(0, 0.81632656, 1)
@@ -99,6 +109,14 @@ metadata/_snap_enabled = true
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_0owmy"]
 viewport_path = NodePath("UI/LifeHeartRender")
+
+[sub_resource type="LabelSettings" id="LabelSettings_gx1jg"]
+font = ExtResource("9_ugbui")
+font_size = 50
+
+[sub_resource type="LabelSettings" id="LabelSettings_p4ixy"]
+font = ExtResource("9_ugbui")
+font_size = 18
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qek5x"]
 shader = ExtResource("8_qek5x")
@@ -260,10 +278,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_constants/margin_left = 15
-theme_override_constants/margin_top = 15
-theme_override_constants/margin_right = 15
-theme_override_constants/margin_bottom = 15
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 25
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 25
 
 [node name="HUD" type="Control" parent="UI/MarginContainer" unique_id=593309973]
 layout_mode = 2
@@ -346,12 +364,19 @@ offset_right = -15.0
 grow_vertical = 2
 
 [node name="MinHeight" type="Label" parent="UI/MarginContainer/HUD/VBoxContainer/HeightMeter/Left" unique_id=1205534215]
-layout_mode = 0
-offset_left = -29.0
-offset_top = 819.0
-offset_bottom = 842.0
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -50.0
+offset_top = -25.0
+grow_horizontal = 0
+grow_vertical = 0
 size_flags_vertical = 8
 text = "0 m"
+label_settings = SubResource("LabelSettings_m1ook")
 
 [node name="MaxHeight" type="Label" parent="UI/MarginContainer/HUD/VBoxContainer/HeightMeter/Left" unique_id=841001925]
 layout_mode = 1
@@ -364,6 +389,7 @@ offset_bottom = 23.0
 grow_horizontal = 0
 size_flags_vertical = 0
 text = "100 m"
+label_settings = SubResource("LabelSettings_m1ook")
 
 [node name="Height" type="Label" parent="UI/MarginContainer/HUD/VBoxContainer/HeightMeter/Left" unique_id=1786121273]
 layout_mode = 1
@@ -377,6 +403,8 @@ offset_right = 1.0
 offset_bottom = 421.0
 grow_horizontal = 0
 grow_vertical = 2
+text = "wda"
+label_settings = SubResource("LabelSettings_gaqd4")
 
 [node name="Spacer2" type="Control" parent="UI/MarginContainer/HUD/VBoxContainer" unique_id=400706094]
 custom_minimum_size = Vector2(0, 100)
@@ -424,6 +452,26 @@ texture = SubResource("ViewportTexture_0owmy")
 layout_mode = 2
 texture = SubResource("ViewportTexture_0owmy")
 
+[node name="InfoBox" type="VBoxContainer" parent="UI/MarginContainer/HUD" unique_id=1297096890]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -50.0
+offset_right = 40.0
+grow_vertical = 0
+script = ExtResource("11_fcs02")
+
+[node name="Level" type="Label" parent="UI/MarginContainer/HUD/InfoBox" unique_id=1545102628]
+layout_mode = 2
+text = "7"
+label_settings = SubResource("LabelSettings_gx1jg")
+
+[node name="Score" type="Label" parent="UI/MarginContainer/HUD/InfoBox" unique_id=1180802516]
+layout_mode = 2
+text = "29300"
+label_settings = SubResource("LabelSettings_p4ixy")
+
 [node name="Shaders" type="CanvasLayer" parent="." unique_id=2052487401]
 
 [node name="Screenshot" type="Sprite2D" parent="Shaders" unique_id=459842500]
@@ -457,8 +505,51 @@ mouse_filter = 2
 metadata/_edit_use_anchors_ = true
 metadata/_edit_lock_ = true
 
+[node name="PauseMenu" type="CanvasLayer" parent="." unique_id=27054182]
+process_mode = 3
+visible = false
+script = ExtResource("13_gx1jg")
+
+[node name="ColorRect" type="ColorRect" parent="PauseMenu" unique_id=222844211]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.38039216)
+
+[node name="Control" type="Control" parent="PauseMenu" unique_id=58279044]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="PauseMenu/Control" unique_id=1126340458]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Paused"
+
+[node name="Return" type="Button" parent="PauseMenu/Control" unique_id=2043327672]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -299.0
+offset_top = -132.0
+offset_right = 299.0
+offset_bottom = 132.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Return to min menu"
+
 [connection signal="health_changed" from="." to="UI/MarginContainer/HUD/Healthbar" method="_on_player_health_changed"]
 [connection signal="timeout" from="Timers/StormDamageTimer" to="." method="damage"]
 [connection signal="resized" from="UI/MarginContainer/HUD/VBoxContainer/HeightMeter" to="UI/MarginContainer/HUD/VBoxContainer/HeightMeter" method="_on_resized"]
 [connection signal="resized" from="UI/MarginContainer/HUD/VBoxContainer/HeightMeter/HeightDispDraw" to="UI/MarginContainer/HUD/VBoxContainer/HeightMeter/HeightDispDraw" method="_on_resized"]
 [connection signal="resized" from="UI/MarginContainer/HUD/VBoxContainer/HeightMeter/HeightMax" to="UI/MarginContainer/HUD/VBoxContainer/HeightMeter/HeightMax" method="_on_resized"]
+[connection signal="pressed" from="PauseMenu/Control/Return" to="PauseMenu" method="_on_return_pressed"]

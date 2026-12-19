@@ -4,6 +4,11 @@ class_name World
 @onready var roof:Node3D = $Roof
 @onready var platforms:Node3D = $Platforms
 
+@onready var pre_ring:Node3D = $Prebuilt/Ring
+@onready var pre_monkey:Node3D = $Prebuilt/Monkey
+@onready var pre_sphere:Node3D = $Prebuilt/Sphere
+@onready var pre_slime:Node3D = $Prebuilt/Slime
+
 var radius:float
 
 func _ready() -> void:
@@ -15,34 +20,85 @@ func generate_level(_seed:int) -> void:
 	var rand := RandomNumberGenerator.new()
 	rand.seed = _seed
 	var y := 10.0
+	var before_ring = rand.randf_range(40, 60)
 	while y < Global.world_height - 20:
 		var diff := rand.randf_range(3, 5)
 		y += diff
+		before_ring -= diff
 
-		for p in randi_range(1, 3):
-			var r := radius * sqrt(rand.randf())
-			var theta := rand.randf_range(0, TAU)
-			var offset := Vector2(0, -1).rotated(theta) * r
-			var meshinstance := MeshInstance3D.new()
-			meshinstance.position = Vector3(
-				offset.x,
-				y,
-				offset.y
-			)
-			meshinstance.rotation.y = rand.randf_range(0, TAU)
-			var platform_size := Vector3(
-				rand.randf_range(3, 6),
-				rand.randf_range(2, 4),
-				rand.randf_range(3, 6)
-			)
-			var mesh := BoxMesh.new()
-			mesh.size = platform_size
-			meshinstance.mesh = mesh
-			platforms.add_child(meshinstance)
-			var static_body := StaticBody3D.new()
-			var shape := BoxShape3D.new()
-			var collision_shape := CollisionShape3D.new()
-			shape.size = platform_size
-			collision_shape.shape = shape
-			meshinstance.add_child.call_deferred(static_body)
-			static_body.add_child.call_deferred(collision_shape)
+		if before_ring <= 0:
+			var ring:Node3D = pre_ring.duplicate()
+			ring.position = Vector3(0, y, 0)
+			before_ring = rand.randf_range(40, 60)
+			platforms.add_child(ring)
+			y += 3
+			continue
+
+		for p in rand.randi_range(1, 3):
+			var c := randf()
+			if c <= 0.04:	# monkey shape
+				var monkey := pre_monkey.duplicate()
+				var r := radius * sqrt(rand.randf())
+				var theta := rand.randf_range(0, TAU)
+				var offset := Vector2(0, -1).rotated(theta) * r * 0.8
+				monkey.position = Vector3(
+					offset.x,
+					y,
+					offset.y
+				)
+				monkey.scale *= rand.randf_range(1, 2)
+				monkey.rotation.x += rand.randf_range(0, TAU)
+				monkey.rotation.y += rand.randf_range(0, TAU)
+				platforms.add_child(monkey)
+			elif c <= 0.06:
+				var sphere:Node3D = pre_sphere.duplicate()
+				var r := radius * sqrt(rand.randf())
+				var theta := rand.randf_range(0, TAU)
+				var offset := Vector2(0, -1).rotated(theta) * r
+				sphere.position = Vector3(
+					offset.x,
+					y,
+					offset.y
+				)
+				sphere.scale *= rand.randf_range(2, 3)
+				platforms.add_child(sphere)
+			elif c <= 0.1:
+				var slime:Node3D = pre_slime.duplicate()
+				var r := radius * sqrt(rand.randf())
+				var theta := rand.randf_range(0, TAU)
+				var offset := Vector2(0, -1).rotated(theta) * r * 0.5
+				slime.position = Vector3(
+					offset.x,
+					y,
+					offset.y
+				)
+				platforms.add_child(slime)
+			else:	# box shape
+				var r := radius * sqrt(rand.randf())
+				var theta := rand.randf_range(0, TAU)
+				var offset := Vector2(0, -1).rotated(theta) * r
+				var meshinstance := MeshInstance3D.new()
+				meshinstance.position = Vector3(
+					offset.x,
+					y,
+					offset.y
+				)
+				meshinstance.rotation.y = rand.randf_range(0, TAU)
+				var platform_size := Vector3(
+					rand.randf_range(3, 6),
+					rand.randf_range(2, 4),
+					rand.randf_range(3, 6)
+				)
+				var mesh := BoxMesh.new()
+				mesh.size = platform_size
+				meshinstance.mesh = mesh
+				platforms.add_child(meshinstance)
+				var static_body := StaticBody3D.new()
+				var shape := BoxShape3D.new()
+				var collision_shape := CollisionShape3D.new()
+				shape.size = platform_size
+				collision_shape.shape = shape
+				meshinstance.add_child.call_deferred(static_body)
+				static_body.add_child.call_deferred(collision_shape)
+
+		# generate other stuff
