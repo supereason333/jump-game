@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://cnxyuc3d2v502"]
+
+[ext_resource type="PackedScene" uid="uid://bume4ap7o4rja" path="res://scenes/menus/logo_name_disp.tscn" id="1_xqga4"]
+[ext_resource type="PackedScene" uid="uid://dr0i6gcbahtsj" path="res://scenes/menus/menu_bg.tscn" id="2_ovrgc"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_8obg8"]
+viewport_path = NodePath("Logo")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_2o76q"]
+viewport_path = NodePath("BG")
+
+[node name="MainMenu" type="Control" unique_id=1977261949]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Logo" type="SubViewport" parent="." unique_id=943200697]
+own_world_3d = true
+transparent_bg = true
+size = Vector2i(1024, 256)
+
+[node name="LogoNameDisp" parent="Logo" unique_id=936112753 instance=ExtResource("1_xqga4")]
+
+[node name="BG" type="SubViewport" parent="." unique_id=1154532739]
+own_world_3d = true
+size = Vector2i(1920, 1080)
+
+[node name="MenuBG" parent="BG" unique_id=290568489 instance=ExtResource("2_ovrgc")]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=282540820]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -512.0
+offset_top = -389.0
+offset_right = 512.0
+offset_bottom = -133.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("ViewportTexture_8obg8")
+
+[node name="PlayButton" type="Button" parent="." unique_id=840073067]
+custom_minimum_size = Vector2(600, 200)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -29.0
+offset_right = 300.0
+offset_bottom = 171.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Play game"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=618139968]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Settings" type="Button" parent="HBoxContainer" unique_id=2100790998]
+layout_mode = 2
+text = "Settings"
+
+[node name="Controls" type="Button" parent="HBoxContainer" unique_id=1287763549]
+layout_mode = 2
+text = "Controls"
+
+[node name="Control" type="Control" parent="HBoxContainer" unique_id=527531896]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Quit" type="Button" parent="HBoxContainer" unique_id=550843002]
+layout_mode = 2
+text = "Quit"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1112476464]
+layer = -1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1365179451]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("ViewportTexture_2o76q")
