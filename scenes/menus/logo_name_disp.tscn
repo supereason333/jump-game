@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bume4ap7o4rja"]
 
 [ext_resource type="ArrayMesh" uid="uid://bntbbpphod5cn" path="res://assets/text.obj" id="1_st0l6"]
+[ext_resource type="Script" uid="uid://ccilaegaq5iq7" path="res://scripts/menu/logo_name_disp.gd" id="1_uighs"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_e46b0"]
 sky_top_color = Color(0.68518084, 0.71875, 0.53139544, 1)
@@ -33,6 +34,7 @@ roughness_texture = SubResource("NoiseTexture2D_u0reg")
 roughness_texture_channel = 4
 
 [node name="LogoNameDisp" type="Node3D" unique_id=936112753]
+script = ExtResource("1_uighs")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1037108167]
 environment = SubResource("Environment_st0l6")
@@ -40,8 +42,8 @@ environment = SubResource("Environment_st0l6")
 [node name="Node3D" type="Node3D" parent="." unique_id=2033692702]
 
 [node name="Camera3D" type="Camera3D" parent="Node3D" unique_id=2020885916]
-transform = Transform3D(1, 0, 0, 0, 0.90887237, 0.41707435, 0, -0.41707435, 0.90887237, 0, 0.764408, 1.7794145)
-projection = 1
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.157884, 1.0584683)
+fov = 85.7
 size = 1.3
 
 [node name="Mesh" type="MeshInstance3D" parent="Node3D" unique_id=1169941894]
