@@ -1,6 +1,8 @@
 extends Node3D
 class_name World
 
+const ORB_THING:PackedScene = preload("uid://bynjtiidybqg1")
+
 @onready var roof:Node3D = $Roof
 @onready var platforms:Node3D = $Platforms
 
@@ -8,6 +10,7 @@ class_name World
 @onready var pre_monkey:Node3D = $Prebuilt/Monkey
 @onready var pre_sphere:Node3D = $Prebuilt/Sphere
 @onready var pre_slime:Node3D = $Prebuilt/Slime
+@onready var pre_diamond:Node3D = $Prebuilt/Diamond
 
 var radius:float
 
@@ -73,6 +76,22 @@ func generate_level(_seed:int) -> void:
 					offset.y
 				)
 				platforms.add_child(slime)
+			elif c <= 0.3:
+				var diamond:Node3D = pre_diamond.duplicate()
+				var r := radius * sqrt(rand.randf())
+				var theta := rand.randf_range(0, TAU)
+				var offset := Vector2(0, -1).rotated(theta) * r * 0.8
+				diamond.position = Vector3(
+					offset.x,
+					y,
+					offset.y
+				)
+				var s = rand.randf_range(2, 4)
+				diamond.scale *= s
+				diamond.mass *= s
+				diamond.rotation.x += rand.randf_range(0, TAU)
+				diamond.rotation.y += rand.randf_range(0, TAU)
+				platforms.add_child(diamond)
 			else:	# box shape
 				var r := radius * sqrt(rand.randf())
 				var theta := rand.randf_range(0, TAU)
@@ -84,9 +103,11 @@ func generate_level(_seed:int) -> void:
 					offset.y
 				)
 				meshinstance.rotation.y = rand.randf_range(0, TAU)
+				meshinstance.rotation.x += rand.randf_range(-0.4, 0.4)
+				meshinstance.rotation.z += rand.randf_range(-0.4, 0.4)
 				var platform_size := Vector3(
 					rand.randf_range(3, 6),
-					rand.randf_range(2, 4),
+					rand.randf_range(0.5, 2),
 					rand.randf_range(3, 6)
 				)
 				var mesh := BoxMesh.new()
@@ -101,4 +122,4 @@ func generate_level(_seed:int) -> void:
 				meshinstance.add_child.call_deferred(static_body)
 				static_body.add_child.call_deferred(collision_shape)
 
-		# generate other stuff
+		# generate enemies:

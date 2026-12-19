@@ -55,6 +55,13 @@ size = Vector3(2, 2, 2)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mxkvs"]
 albedo_color = Color(0.3137255, 1, 0.32941177, 1)
 
+[sub_resource type="SphereMesh" id="SphereMesh_s7lmv"]
+radial_segments = 4
+rings = 1
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_umvgx"]
+points = PackedVector3Array(0, 0.5, 0, 0.5, 0, 0, 0, 0, -0.5, -0.5, 0, 0, 0, 0, 0.5, 0, -0.5, 0)
+
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_hytb8"]
 sky_top_color = Color(0.68518084, 0.71875, 0.53139544, 1)
 sky_horizon_color = Color(0.24617517, 0.6862745, 0.027369063, 1)
@@ -196,6 +203,19 @@ shape = SubResource("BoxShape3D_mxkvs")
 transform = Transform3D(0.68, 0, 0, 0, 0.68, 0, 0, 0, 0.68, 0, 0, 0)
 mesh = SubResource("BoxMesh_umvgx")
 surface_material_override/0 = SubResource("StandardMaterial3D_mxkvs")
+
+[node name="Diamond" type="RigidBody3D" parent="Prebuilt" unique_id=1204468092]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.1, 0)
+mass = 130.0
+gravity_scale = 0.0
+linear_damp = 0.5
+angular_damp = 0.1
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Prebuilt/Diamond" unique_id=279323991]
+mesh = SubResource("SphereMesh_s7lmv")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Prebuilt/Diamond" unique_id=716786533]
+shape = SubResource("ConvexPolygonShape3D_umvgx")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=139353542]
 environment = SubResource("Environment_sl2e5")

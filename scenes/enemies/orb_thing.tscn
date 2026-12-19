@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bynjtiidybqg1"]
 
 [ext_resource type="Material" uid="uid://b37iccattgoj" path="res://resources/materials/translucent.tres" id="1_58qw1"]
+[ext_resource type="Script" uid="uid://dpmqd4h8ud3j" path="res://scripts/enemies/orb_thing/orb_thing.gd" id="1_bom10"]
 [ext_resource type="Material" uid="uid://c6ulerngh1nv4" path="res://resources/materials/2point.tres" id="1_ok1vj"]
 [ext_resource type="PackedScene" uid="uid://bsgeou5kcjv26" path="res://scenes/hit_detector.tscn" id="2_1kh4g"]
 [ext_resource type="Material" uid="uid://bov0qbfy2ryxs" path="res://resources/materials/3point.tres" id="4_f57xi"]
@@ -113,8 +114,14 @@ emission_sphere_radius = 0.3
 gravity = Vector3(0, -4, 0)
 color_ramp = SubResource("GradientTexture1D_dlabj")
 
-[node name="Enemy" type="RigidBody3D" unique_id=1441245717]
+[node name="OrbThing" type="RigidBody3D" unique_id=1441245717]
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
 mass = 80.0
+gravity_scale = 0.0
+linear_damp = 0.5
+script = ExtResource("1_bom10")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1005824734]
 mesh = SubResource("SphereMesh_75vfm")
