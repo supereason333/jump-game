@@ -110,7 +110,7 @@ func face_towards(point:Vector3) -> void:
 # combat
 
 func fire() -> void:
-	# TODO: spawn projectile at muzzle.global_position, direction toward player
+	$LaserAudio.play()
 	var bullet = BULLET.instantiate()
 	bullet.transform = muzzle.global_transform
 	Global.world.add_projectile(bullet)
@@ -122,6 +122,7 @@ func damage(dmg:int) -> void:
 		die()
 
 func die() -> void:
+	$DeathAudio.play(0.06)
 	for detector in hit_detectors:
 		detector.queue_free()
 	$BehaviourTree.play_behaviour("Nothing")

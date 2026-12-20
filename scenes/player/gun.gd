@@ -5,6 +5,7 @@ extends Node3D
 @onready var tip:Node3D = $Tip
 @onready var _tracer:Node3D = $Tracer
 @onready var _bullet_hole:Node3D = $BulletHole
+@onready var player:AudioStreamPlayer = $AudioStreamPlayer
 
 var bullet_speed := 100.0
 
@@ -15,6 +16,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			shoot()
 
 func shoot() -> void:
+	player.play(0.06)
 	raycast.force_raycast_update()
 	var collider:Object = raycast.get_collider()
 

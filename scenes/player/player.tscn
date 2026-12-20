@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://dbk415be6esfm" path="res://scripts/player/hud/height_meter.gd" id="3_gmlin"]
 [ext_resource type="Texture2D" uid="uid://k3ohj7hwijmm" path="res://assets/bullet_hole_0.png" id="4_fm80t"]
 [ext_resource type="Script" uid="uid://d1atjokeufvtu" path="res://scripts/player/hud/height_disp_draw.gd" id="4_lvxji"]
+[ext_resource type="AudioStream" uid="uid://cyrelqs5ja556" path="res://assets/sfx/gun_shot.mp3" id="5_kvlxm"]
 [ext_resource type="PackedScene" uid="uid://dgt5moucpi662" path="res://scenes/player/life_disp.tscn" id="7_0owmy"]
 [ext_resource type="Texture2D" uid="uid://b2fbt0ra2n11r" path="res://assets/screenshot.png" id="8_5gtgg"]
 [ext_resource type="Script" uid="uid://cclloj5destng" path="res://scripts/player/hud/healthbar.gd" id="8_je7p5"]
@@ -16,6 +17,8 @@
 [ext_resource type="Script" uid="uid://kxyqydhyg1rv" path="res://scripts/player/hud/info_box.gd" id="11_fcs02"]
 [ext_resource type="Script" uid="uid://csi2iava4xua7" path="res://scripts/player/hud/score_add_disp.gd" id="12_myrg7"]
 [ext_resource type="Script" uid="uid://d0id46dhvyl4d" path="res://scripts/player/pause_menu.gd" id="13_gx1jg"]
+[ext_resource type="AudioStream" uid="uid://cve261jcn3v5l" path="res://assets/sfx/woosh.mp3" id="18_lgqa7"]
+[ext_resource type="AudioStream" uid="uid://cfbr1f4js3hqh" path="res://assets/sfx/metal_clang.mp3" id="19_8ydkj"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_8afob"]
 friction = 0.5
@@ -237,6 +240,10 @@ surface_material_override/0 = SubResource("StandardMaterial3D_j2gmx")
 transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0)
 mesh = SubResource("QuadMesh_bq33v")
 surface_material_override/0 = SubResource("StandardMaterial3D_j2gmx")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Rotate/Tilt/Equipped/Gun" unique_id=1059022528]
+stream = ExtResource("5_kvlxm")
+volume_db = -4.0
 
 [node name="FloorDetector" type="Area3D" parent="." unique_id=521821718]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7951337, 0)
@@ -698,6 +705,12 @@ text = "master volume: 0.0"
 
 [node name="RunNode" type="Node" parent="." unique_id=276574463]
 process_mode = 2
+
+[node name="Launch" type="AudioStreamPlayer" parent="." unique_id=2022956530]
+stream = ExtResource("18_lgqa7")
+
+[node name="Clink" type="AudioStreamPlayer" parent="." unique_id=1250250331]
+stream = ExtResource("19_8ydkj")
 
 [connection signal="health_changed" from="." to="UI/MarginContainer/HUD/Healthbar" method="_on_player_health_changed"]
 [connection signal="timeout" from="Timers/StormDamageTimer" to="." method="damage"]

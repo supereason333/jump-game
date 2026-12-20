@@ -13,6 +13,8 @@
 [ext_resource type="Script" uid="uid://d0jum30xt8x8b" path="res://scripts/enemies/orb_thing/attack.gd" id="10_6svo8"]
 [ext_resource type="Script" uid="uid://by4y6eu0tfbtw" path="res://scripts/enemies/orb_thing/teleport.gd" id="11_5yhak"]
 [ext_resource type="Material" uid="uid://cbdqdm1et7qy3" path="res://resources/materials/shiny.tres" id="12_vx2c0"]
+[ext_resource type="AudioStream" uid="uid://cbhpbonurv4t6" path="res://assets/sfx/explosion.mp3" id="14_6svo8"]
+[ext_resource type="AudioStream" uid="uid://d4k3hivqg6c1x" path="res://assets/sfx/laser.mp3" id="15_5yhak"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_75vfm"]
 radius = 0.7
@@ -319,6 +321,12 @@ surface_material_override/0 = ExtResource("12_vx2c0")
 [node name="StormDeathTimer" type="Timer" parent="." unique_id=66140650]
 wait_time = 3.0
 one_shot = true
+
+[node name="DeathAudio" type="AudioStreamPlayer3D" parent="." unique_id=1006149195]
+stream = ExtResource("14_6svo8")
+
+[node name="LaserAudio" type="AudioStreamPlayer3D" parent="." unique_id=659030702]
+stream = ExtResource("15_5yhak")
 
 [connection signal="hit" from="Ring1/Rotate/HitDetector" to="." method="damage" binds= [2]]
 [connection signal="hit" from="Ring2/Rotate/MeshInstance3D/HitDetector" to="." method="damage" binds= [3]]

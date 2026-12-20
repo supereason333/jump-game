@@ -155,6 +155,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			grapple_to(grapple_ray.global_position - grapple_ray.global_basis.z * 30, null)
 
 func grapple_to(pos: Vector3, held: Node3D) -> void:
+	$Launch.play(0.4)
 	grappling = true
 	var hook:Node3D = $Hook
 	hook.show()
@@ -163,6 +164,7 @@ func grapple_to(pos: Vector3, held: Node3D) -> void:
 	var t := dist_to / hook_move_speed
 	await create_tween().tween_property(hook, "position", pos, t).finished
 	if held:
+		$Clink.play(0.24)
 		var inv_m_player := 1.0 / mass
 		var inv_m_target := 0.0
 		var dir := (pos - global_position).normalized()
