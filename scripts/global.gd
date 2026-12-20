@@ -3,14 +3,20 @@ extends Node
 signal score_added(added:int)
 
 var high_score := 0
+var max_level := 1
+
 var storm_max_dist := 20
 
 var health := 5
 var storm_height := -4.0
-var world_height := 300.0
+var world_height := 500.0
 var max_height := 0.0
 var world_seed := 1234
-var level := 1
+var level := 1:
+	set(value):
+		level = value
+		if level > max_level:
+			max_level = level
 var score := 0:
 	set(value):
 		score = value

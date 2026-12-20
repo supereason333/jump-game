@@ -2,6 +2,9 @@ extends Control
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	$ScoreLabel.text = "High score: %d, Level: %d" % [Global.high_score, Global.max_level]
+	if Global.score:
+		$LastScore.text = "Last: %d, %d" % [Global.score, Global.level]
 
 func _on_play_button_pressed() -> void:
 	Global.level = 1
