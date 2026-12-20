@@ -45,12 +45,19 @@ var reset_pos:Vector2
 
 var storm_amount := 0.0
 
+var default_cam_fov := 75.0
+
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	health = Global.health
 
 func _physics_process(dt: float) -> void:
 	var input_dir := Input.get_vector("left", "right", "forward", "back")
+
+	# set camera fov
+	var fov := default_cam_fov + clampf(linear_velocity.length() * 2, 0, 40)
+	var err := fov - camera.fov
+	camera.fov += err * 0.1
 
 	# set global height stuff
 	if position.y > Global.max_height:
