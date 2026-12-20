@@ -5,6 +5,8 @@ const ORB_THING:PackedScene = preload("uid://bynjtiidybqg1")
 
 @onready var roof:Node3D = $Roof
 @onready var platforms:Node3D = $Platforms
+@onready var entities:Node3D = $Entities
+@onready var player:Player = $Player
 
 @onready var pre_ring:Node3D = $Prebuilt/Ring
 @onready var pre_monkey:Node3D = $Prebuilt/Monkey
@@ -13,6 +15,10 @@ const ORB_THING:PackedScene = preload("uid://bynjtiidybqg1")
 @onready var pre_diamond:Node3D = $Prebuilt/Diamond
 
 var radius:float
+
+var enemy_spawns:PackedVector3Array
+var spawn_cur := 0
+var all_spawned := false
 
 func _ready() -> void:
 	Global.world = self
@@ -123,8 +129,36 @@ func generate_level(_seed:int) -> void:
 				meshinstance.add_child.call_deferred(static_body)
 				static_body.add_child.call_deferred(collision_shape)
 
-		# generate enemies:
+	# generate enemies:
+	var enemy_y := 100.0
+	while enemy_y < Global.world_height - 100:
+		enemy_y += rand.randf_range(18, 24)
+
+		for i in randi_range(1, 3):
+			var r := radius * sqrt(rand.randf())
+			var theta := rand.randf_range(0, TAU)
+			var offset := Vector2(0, -1).rotated(theta) * r
+			enemy_spawns.append(Vector3(
+				offset.x,
+				enemy_y,
+				offset.y
+			))
+
+	spawn_cur = 0
+
+	if enemy_spawns.is_empty():
+		all_spawned = true
 
 func add_projectile(projectile:Node3D, lifetime:float = 10.0) -> void:
 	get_tree().create_timer(lifetime).timeout.connect(projectile.queue_free)
 	$Projectiles.add_child(projectile)
+
+func _physics_process(_delta: float) -> void:
+	if all_spawned: return
+	if player.position.y >= enemy_spawns[spawn_cur].y - 100:
+		var orb:Node3D = ORB_THING.instantiate()
+		orb.position = enemy_spawns[spawn_cur]
+		entities.add_child(orb)
+		spawn_cur += 1
+		if spawn_cur >= enemy_spawns.size():
+			all_spawned = true

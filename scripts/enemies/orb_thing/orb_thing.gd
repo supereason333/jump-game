@@ -32,10 +32,14 @@ signal teleported
 @export var tube_center:Vector3 = Vector3.ZERO
 @export var tube_radius:float = 10.0
 
+@export_group("")
+@export var hit_detectors:Array[HitDetector]
+
 @onready var vision:Area3D = $Vision
 @onready var line_of_sight:RayCast3D = $LineOfSight
 @onready var model:Node3D = $Model
 @onready var muzzle:Marker3D = $Model/Muzzle
+@onready var death_timer:Timer = $StormDeathTimer
 
 var health:int
 var player:Node3D = null
@@ -62,6 +66,12 @@ func _physics_process(_delta:float) -> void:
 		can_see_player = true
 		has_last_seen = true
 		last_seen_position = player.global_position
+
+	if position.y < Global.storm_height:
+		if death_timer.is_stopped():
+			death_timer.start()
+	elif !death_timer.is_stopped():
+		death_timer.stop()
 
 func _on_vision_body_entered(body:Node3D) -> void:
 	if body is Player:
@@ -112,7 +122,12 @@ func damage(dmg:int) -> void:
 		die()
 
 func die() -> void:
-	# TODO: death effects
+	for detector in hit_detectors:
+		detector.queue_free()
+	$BehaviourTree.play_behaviour("Nothing")
+	var p:GPUParticles3D = $DeathParticles
+	p.emitting = true
+	await get_tree().create_timer(2).timeout
 	queue_free()
 
 # teleport

@@ -7,6 +7,7 @@
 [ext_resource type="Material" uid="uid://bov0qbfy2ryxs" path="res://resources/materials/3point.tres" id="4_f57xi"]
 [ext_resource type="Script" uid="uid://d3imjx0v1wijf" path="res://scripts/enemies/orb_thing/animation.gd" id="5_f57xi"]
 [ext_resource type="Script" uid="uid://dl3jv6nh5bp0h" path="res://scripts/enemies/orb_thing/behaviour_tree.gd" id="7_d1g11"]
+[ext_resource type="Script" uid="uid://clqmmvgh1n21a" path="res://scripts/behaviour_tree/behavior.gd" id="8_ae0tm"]
 [ext_resource type="Script" uid="uid://dj12d0ror8r03" path="res://scripts/enemies/orb_thing/idle.gd" id="8_vx2c0"]
 [ext_resource type="Script" uid="uid://d1ub5173ogpn8" path="res://scripts/enemies/orb_thing/chase.gd" id="9_3ftou"]
 [ext_resource type="Script" uid="uid://d0jum30xt8x8b" path="res://scripts/enemies/orb_thing/attack.gd" id="10_6svo8"]
@@ -84,7 +85,8 @@ _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.5142119, 0), 0.0, 0.0, 0, 0, V
 point_count = 3
 
 [sub_resource type="Gradient" id="Gradient_f57xi"]
-colors = PackedColorArray(0.35725862, 0.47041887, 1, 0.8980392, 0.35686275, 0.47058824, 1, 0)
+offsets = PackedFloat32Array(0, 0.6457565, 1)
+colors = PackedColorArray(1, 0, 0.09019608, 0.8980392, 1, 0.28261644, 0.04336347, 0.62299395, 1, 0.72731924, 0.14158434, 0)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_bom10"]
 gradient = SubResource("Gradient_f57xi")
@@ -104,6 +106,28 @@ vertex_color_use_as_albedo = true
 material = SubResource("StandardMaterial3D_gb53w")
 radius = 0.1
 height = 0.2
+radial_segments = 4
+rings = 1
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_myrg7"]
+inherit_velocity_ratio = 1.0
+spread = 180.0
+initial_velocity_min = 0.39999998
+initial_velocity_max = 4.0
+gravity = Vector3(0, 0, 0)
+damping_min = 1.0
+damping_max = 1.0
+color_ramp = SubResource("GradientTexture1D_bom10")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3ftou"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_vx2c0"]
+material = SubResource("StandardMaterial3D_3ftou")
+radius = 0.2
+height = 0.4
 radial_segments = 4
 rings = 1
 
@@ -218,11 +242,20 @@ halo3 = NodePath("../Bottom/MeshInstance3D5/MeshInstance3D5")
 halo_curve = SubResource("Curve_s7lmv")
 
 [node name="TeleportParticles" type="GPUParticles3D" parent="." unique_id=1467144381]
-emitting = false
+visible = false
 amount = 50
 lifetime = 0.6
 process_material = SubResource("ParticleProcessMaterial_e1j03")
 draw_pass_1 = SubResource("SphereMesh_v5dby")
+
+[node name="DeathParticles" type="GPUParticles3D" parent="." unique_id=650696877]
+emitting = false
+amount = 150
+lifetime = 2.0
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_myrg7")
+draw_pass_1 = SubResource("SphereMesh_vx2c0")
 
 [node name="BottomParticles" type="GPUParticles3D" parent="." unique_id=1607537819]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.663107, 0)
@@ -258,6 +291,10 @@ metadata/_custom_type_script = "uid://clqmmvgh1n21a"
 script = ExtResource("11_5yhak")
 metadata/_custom_type_script = "uid://clqmmvgh1n21a"
 
+[node name="Nothing" type="Node" parent="BehaviourTree" unique_id=1451526545]
+script = ExtResource("8_ae0tm")
+metadata/_custom_type_script = "uid://clqmmvgh1n21a"
+
 [node name="Vision" type="Area3D" parent="." unique_id=1503916003]
 visible = false
 collision_layer = 0
@@ -278,6 +315,11 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0
 mesh = SubResource("TorusMesh_umvgx")
 surface_material_override/0 = ExtResource("12_vx2c0")
 
+[node name="StormDeathTimer" type="Timer" parent="." unique_id=66140650]
+wait_time = 3.0
+one_shot = true
+
 [connection signal="hit" from="Ring1/Rotate/HitDetector" to="." method="damage" binds= [2]]
 [connection signal="hit" from="Ring2/Rotate/MeshInstance3D/HitDetector" to="." method="damage" binds= [3]]
 [connection signal="hit" from="HitDetector" to="." method="damage" binds= [1]]
+[connection signal="timeout" from="StormDeathTimer" to="." method="die"]

@@ -12,7 +12,7 @@ func _process(delta: float) -> void:
 	mult.text = "x%d" % Global.score_mult
 	var split = str(Global.score_mult).split(".")
 	if split.size() == 2:
-		decimal.text = ".%-04s" % (split[1].left(4))
+		decimal.text = ".%4s" % (split[1].left(4))
 	else:
 		decimal.text = ".0000"
 

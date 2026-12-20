@@ -495,10 +495,10 @@ script = ExtResource("12_myrg7")
 layout_mode = 0
 offset_left = 77.0
 offset_top = 197.18105
-offset_right = 266.0
+offset_right = 163.0
 offset_bottom = 330.18103
 rotation = -0.20882148
-text = "x7"
+text = "x1"
 label_settings = SubResource("LabelSettings_fcs02")
 
 [node name="Control" type="Control" parent="UI/MarginContainer/HUD/ScoreAddDisp/Mult" unique_id=839249386]
