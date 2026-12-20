@@ -20,6 +20,8 @@ var health := 5:
 		health = new
 		health_changed.emit(new)
 		Global.health = health
+		if health <= 0:
+			die()
 
 var hook_return:Node3D
 var hook_move_speed := 100.0
@@ -170,3 +172,16 @@ func is_on_floor() -> bool:
 
 func damage() -> void:
 	health -= 1
+
+func die() -> void:
+	await get_tree().process_frame
+	await get_tree().process_frame
+	await get_tree().process_frame
+	get_tree().paused = true
+	await get_tree().create_timer(1).timeout
+	var rect:ColorRect = %DarkRect
+	rect.show()
+	var t := $RunNode.create_tween().tween_property(rect, "color:a", 1, 1)
+	await t.finished
+	get_tree().paused = false
+	get_tree().change_scene_to_file("uid://cnxyuc3d2v502")

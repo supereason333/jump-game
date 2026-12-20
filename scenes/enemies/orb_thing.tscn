@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://d1ub5173ogpn8" path="res://scripts/enemies/orb_thing/chase.gd" id="9_3ftou"]
 [ext_resource type="Script" uid="uid://d0jum30xt8x8b" path="res://scripts/enemies/orb_thing/attack.gd" id="10_6svo8"]
 [ext_resource type="Script" uid="uid://by4y6eu0tfbtw" path="res://scripts/enemies/orb_thing/teleport.gd" id="11_5yhak"]
+[ext_resource type="Material" uid="uid://cbdqdm1et7qy3" path="res://resources/materials/shiny.tres" id="12_vx2c0"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_75vfm"]
 radius = 0.7
@@ -123,8 +124,11 @@ color_ramp = SubResource("GradientTexture1D_dlabj")
 height = 80.0
 radius = 20.0
 
-[sub_resource type="BoxMesh" id="BoxMesh_d1g11"]
-size = Vector3(0.3671875, 0.18261719, 1)
+[sub_resource type="TorusMesh" id="TorusMesh_umvgx"]
+inner_radius = 0.12
+outer_radius = 0.195
+rings = 6
+ring_segments = 6
 
 [node name="OrbThing" type="RigidBody3D" unique_id=1441245717]
 axis_lock_angular_x = true
@@ -268,7 +272,9 @@ shape = SubResource("CylinderShape3D_s7lmv")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.0109217)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Model/Muzzle" unique_id=1844317303]
-mesh = SubResource("BoxMesh_d1g11")
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("TorusMesh_umvgx")
+surface_material_override/0 = ExtResource("12_vx2c0")
 
 [connection signal="hit" from="Ring1/Rotate/HitDetector" to="." method="damage" binds= [2]]
 [connection signal="hit" from="Ring2/Rotate/MeshInstance3D/HitDetector" to="." method="damage" binds= [3]]

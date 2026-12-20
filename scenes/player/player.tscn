@@ -480,6 +480,17 @@ position = Vector2(933, 516)
 texture = ExtResource("8_5gtgg")
 metadata/_edit_lock_ = true
 
+[node name="DarkRect" type="ColorRect" parent="Shaders" unique_id=2130129971]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
 [node name="Shader" type="ColorRect" parent="Shaders" unique_id=417590813]
 material = SubResource("ShaderMaterial_qek5x")
 anchors_preset = 15
@@ -546,6 +557,9 @@ offset_bottom = 132.0
 grow_horizontal = 2
 grow_vertical = 2
 text = "Return to min menu"
+
+[node name="RunNode" type="Node" parent="." unique_id=276574463]
+process_mode = 2
 
 [connection signal="health_changed" from="." to="UI/MarginContainer/HUD/Healthbar" method="_on_player_health_changed"]
 [connection signal="timeout" from="Timers/StormDamageTimer" to="." method="damage"]
