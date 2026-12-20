@@ -148,6 +148,7 @@ text = "High score: 00000, Level: 6"
 label_settings = SubResource("LabelSettings_6bivr")
 
 [node name="LastScore" type="Label" parent="." unique_id=1346837780]
+visible = false
 layout_mode = 1
 offset_left = 23.0
 offset_top = 20.0

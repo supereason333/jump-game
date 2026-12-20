@@ -2,6 +2,8 @@ extends Node
 
 signal score_added(added:int)
 
+var save_data:SaveData
+
 var high_score := 0
 var max_level := 1
 
