@@ -92,6 +92,24 @@ fog_sky_affect = 0.0
 [sub_resource type="QuadMesh" id="QuadMesh_dphjl"]
 size = Vector2(20, 20)
 
+[sub_resource type="Gradient" id="Gradient_71ii3"]
+offsets = PackedFloat32Array(0, 0.37809187, 0.8074205, 1)
+colors = PackedColorArray(0, 0, 1, 1, 0.47671366, 1, 0, 1, 1, 0, 0.067932606, 1, 0, 0, 0, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_umvgx"]
+frequency = 0.0255
+domain_warp_enabled = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_mxkvs"]
+width = 128
+height = 128
+noise = SubResource("FastNoiseLite_umvgx")
+color_ramp = SubResource("Gradient_71ii3")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fbbnf"]
+albedo_texture = SubResource("NoiseTexture2D_mxkvs")
+texture_filter = 0
+
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_8afob"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_euy4r"]
@@ -231,6 +249,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 [node name="Floor" type="MeshInstance3D" parent="." unique_id=1358607712]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
 mesh = SubResource("QuadMesh_dphjl")
+surface_material_override/0 = SubResource("StandardMaterial3D_fbbnf")
 metadata/_edit_group_ = true
 metadata/_edit_lock_ = true
 
@@ -313,7 +332,7 @@ surface_material_override/0 = SubResource("StandardMaterial3D_gx1jg")
 [node name="Platforms" type="Node3D" parent="." unique_id=1350688118]
 
 [node name="Enemy" parent="." unique_id=1441245717 instance=ExtResource("4_6m72w")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 5.2, -4.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 20.8, -7)
 
 [node name="DangerMarker" type="MeshInstance3D" parent="." unique_id=477810938]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 13.310851, 0)

@@ -180,13 +180,17 @@ func generate_level(_seed:int) -> void:
 		else:
 			target_spawn_type.append(2)	# mult
 
+	target_spawn_cur = 0
+	if target_spawns.is_empty():
+		target_all_spawned = true
+
 
 func add_projectile(projectile:Node3D, lifetime:float = 10.0) -> void:
 	get_tree().create_timer(lifetime).timeout.connect(projectile.queue_free)
 	$Projectiles.add_child(projectile)
 
 func _physics_process(_delta: float) -> void:
-	if player.position.y >= enemy_spawns[spawn_cur].y - 70 and !all_spawned:
+	if !all_spawned and player.position.y >= enemy_spawns[spawn_cur].y - 70:
 		var orb:Node3D = ORB_THING.instantiate()
 		orb.position = enemy_spawns[spawn_cur]
 		entities.add_child(orb)
@@ -194,7 +198,7 @@ func _physics_process(_delta: float) -> void:
 		if spawn_cur >= enemy_spawns.size():
 			all_spawned = true
 
-	if player.position.y >= target_spawns[target_spawn_cur].y - 70 and !target_all_spawned:
+	if !target_all_spawned and player.position.y >= target_spawns[target_spawn_cur].y - 70:
 		var target:Node3D
 		if target_spawn_type[target_spawn_cur] == 0:
 			target = HEAL_TARGET.instantiate()
