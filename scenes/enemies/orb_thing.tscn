@@ -154,7 +154,7 @@ outer_radius = 0.195
 rings = 6
 ring_segments = 6
 
-[node name="OrbThing" type="RigidBody3D" unique_id=1441245717]
+[node name="OrbThing" type="RigidBody3D" unique_id=1441245717 node_paths=PackedStringArray("hit_detectors")]
 axis_lock_angular_x = true
 axis_lock_angular_y = true
 axis_lock_angular_z = true
@@ -162,6 +162,7 @@ mass = 80.0
 gravity_scale = 0.0
 linear_damp = 0.5
 script = ExtResource("1_bom10")
+hit_detectors = [NodePath("Ring1/Rotate/HitDetector"), NodePath("Ring2/Rotate/MeshInstance3D/HitDetector"), NodePath("HitDetector")]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1005824734]
 mesh = SubResource("SphereMesh_75vfm")

@@ -113,11 +113,11 @@ viewport_path = NodePath("UI/LifeHeartRender")
 
 [sub_resource type="LabelSettings" id="LabelSettings_gx1jg"]
 font = ExtResource("9_ugbui")
-font_size = 50
+font_size = 38
 
 [sub_resource type="LabelSettings" id="LabelSettings_p4ixy"]
 font = ExtResource("9_ugbui")
-font_size = 18
+font_size = 54
 
 [sub_resource type="LabelSettings" id="LabelSettings_fcs02"]
 font = ExtResource("9_ugbui")
@@ -530,16 +530,13 @@ label_settings = SubResource("LabelSettings_myrg7")
 [node name="Add" type="Label" parent="UI/MarginContainer/HUD/ScoreAddDisp" unique_id=420747519]
 visible = false
 layout_mode = 0
-offset_left = 78.0
-offset_top = 312.18103
-offset_right = 242.0
-offset_bottom = 375.18103
+offset_left = 88.0
+offset_top = 364.0
+offset_right = 252.0
+offset_bottom = 427.0
 rotation = -0.21149483
 text = "+100"
 label_settings = SubResource("LabelSettings_kvlxm")
-
-[node name="HideTimer" type="Timer" parent="UI/MarginContainer/HUD/ScoreAddDisp" unique_id=1305809901]
-one_shot = true
 
 [node name="Shaders" type="CanvasLayer" parent="." unique_id=2052487401]
 
@@ -635,5 +632,4 @@ process_mode = 2
 [connection signal="resized" from="UI/MarginContainer/HUD/VBoxContainer/HeightMeter" to="UI/MarginContainer/HUD/VBoxContainer/HeightMeter" method="_on_resized"]
 [connection signal="resized" from="UI/MarginContainer/HUD/VBoxContainer/HeightMeter/HeightDispDraw" to="UI/MarginContainer/HUD/VBoxContainer/HeightMeter/HeightDispDraw" method="_on_resized"]
 [connection signal="resized" from="UI/MarginContainer/HUD/VBoxContainer/HeightMeter/HeightMax" to="UI/MarginContainer/HUD/VBoxContainer/HeightMeter/HeightMax" method="_on_resized"]
-[connection signal="timeout" from="UI/MarginContainer/HUD/ScoreAddDisp/HideTimer" to="UI/MarginContainer/HUD/ScoreAddDisp/Add" method="hide"]
 [connection signal="pressed" from="PauseMenu/Control/Return" to="PauseMenu" method="_on_return_pressed"]
