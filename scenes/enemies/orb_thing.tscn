@@ -6,6 +6,11 @@
 [ext_resource type="PackedScene" uid="uid://bsgeou5kcjv26" path="res://scenes/hit_detector.tscn" id="2_1kh4g"]
 [ext_resource type="Material" uid="uid://bov0qbfy2ryxs" path="res://resources/materials/3point.tres" id="4_f57xi"]
 [ext_resource type="Script" uid="uid://d3imjx0v1wijf" path="res://scripts/enemies/orb_thing/animation.gd" id="5_f57xi"]
+[ext_resource type="Script" uid="uid://dl3jv6nh5bp0h" path="res://scripts/enemies/orb_thing/behaviour_tree.gd" id="7_d1g11"]
+[ext_resource type="Script" uid="uid://dj12d0ror8r03" path="res://scripts/enemies/orb_thing/idle.gd" id="8_vx2c0"]
+[ext_resource type="Script" uid="uid://d1ub5173ogpn8" path="res://scripts/enemies/orb_thing/chase.gd" id="9_3ftou"]
+[ext_resource type="Script" uid="uid://d0jum30xt8x8b" path="res://scripts/enemies/orb_thing/attack.gd" id="10_6svo8"]
+[ext_resource type="Script" uid="uid://by4y6eu0tfbtw" path="res://scripts/enemies/orb_thing/teleport.gd" id="11_5yhak"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_75vfm"]
 radius = 0.7
@@ -114,6 +119,13 @@ emission_sphere_radius = 0.3
 gravity = Vector3(0, -4, 0)
 color_ramp = SubResource("GradientTexture1D_dlabj")
 
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_s7lmv"]
+height = 80.0
+radius = 20.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_d1g11"]
+size = Vector3(0.3671875, 0.18261719, 1)
+
 [node name="OrbThing" type="RigidBody3D" unique_id=1441245717]
 axis_lock_angular_x = true
 axis_lock_angular_y = true
@@ -216,3 +228,48 @@ draw_pass_1 = SubResource("SphereMesh_v5dby")
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1464782962]
 omni_range = 3.1654754
 omni_attenuation = 2.15
+
+[node name="BehaviourTree" type="Node" parent="." unique_id=2068549235 node_paths=PackedStringArray("default_behaviour", "root")]
+script = ExtResource("7_d1g11")
+default_behaviour = NodePath("Idle")
+root = NodePath(".")
+play_default_on_run = true
+metadata/_custom_type_script = "uid://bs70n2p2kmggr"
+
+[node name="Idle" type="Node" parent="BehaviourTree" unique_id=324588568]
+script = ExtResource("8_vx2c0")
+metadata/_custom_type_script = "uid://clqmmvgh1n21a"
+
+[node name="Chase" type="Node" parent="BehaviourTree" unique_id=143464496]
+script = ExtResource("9_3ftou")
+metadata/_custom_type_script = "uid://clqmmvgh1n21a"
+
+[node name="Attack" type="Node" parent="BehaviourTree" unique_id=1758415068]
+script = ExtResource("10_6svo8")
+metadata/_custom_type_script = "uid://clqmmvgh1n21a"
+
+[node name="Teleport" type="Node" parent="BehaviourTree" unique_id=1497330958]
+script = ExtResource("11_5yhak")
+metadata/_custom_type_script = "uid://clqmmvgh1n21a"
+
+[node name="Vision" type="Area3D" parent="." unique_id=1503916003]
+visible = false
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Vision" unique_id=2144843072]
+shape = SubResource("CylinderShape3D_s7lmv")
+
+[node name="LineOfSight" type="RayCast3D" parent="." unique_id=987607015]
+
+[node name="Model" type="Node3D" parent="." unique_id=1587308141]
+
+[node name="Muzzle" type="Marker3D" parent="Model" unique_id=1813352013]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.0109217)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Model/Muzzle" unique_id=1844317303]
+mesh = SubResource("BoxMesh_d1g11")
+
+[connection signal="hit" from="Ring1/Rotate/HitDetector" to="." method="damage" binds= [2]]
+[connection signal="hit" from="Ring2/Rotate/MeshInstance3D/HitDetector" to="." method="damage" binds= [3]]
+[connection signal="hit" from="HitDetector" to="." method="damage" binds= [1]]

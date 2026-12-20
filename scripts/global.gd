@@ -14,3 +14,5 @@ var score := 0:
 		score = value
 		if score > high_score:
 			high_score = score
+
+var world:World

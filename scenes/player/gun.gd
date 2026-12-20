@@ -18,9 +18,6 @@ func shoot() -> void:
 	raycast.force_raycast_update()
 	var collider:Object = raycast.get_collider()
 
-	if collider is HitDetector:
-		print(collider)
-
 	var point := raycast.get_collision_point()
 	var normal := raycast.get_collision_normal()
 
@@ -34,11 +31,14 @@ func shoot() -> void:
 	await create_tween().tween_property(tracer, "position", point, t).finished
 	tracer.queue_free()
 
-	var bullet_hole = _bullet_hole.duplicate()
-	add_child(bullet_hole)
-	bullet_hole.position = point + normal * 0.001
-	var current_up:Vector3 = bullet_hole.global_transform.basis.y
-	var q := Quaternion(current_up, normal)
-	bullet_hole.global_transform.basis = Basis(q) * bullet_hole.global_transform.basis
-	bullet_hole.show()
-	get_tree().create_timer(10).timeout.connect(bullet_hole.queue_free)
+	if collider is StaticBody3D:
+		var bullet_hole = _bullet_hole.duplicate()
+		add_child(bullet_hole)
+		bullet_hole.position = point + normal * 0.001
+		var current_up:Vector3 = bullet_hole.global_transform.basis.y
+		var q := Quaternion(current_up, normal)
+		bullet_hole.global_transform.basis = Basis(q) * bullet_hole.global_transform.basis
+		bullet_hole.show()
+		get_tree().create_timer(10).timeout.connect(bullet_hole.queue_free)
+	if collider is HitDetector:
+		collider.detect()

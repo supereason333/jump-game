@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://d2y6wjpiq3enf"]
+
+[ext_resource type="Script" uid="uid://dpl6oawnkb1kl" path="res://scripts/enemies/bullet.gd" id="1_hl25f"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_umvgx"]
+radius = 0.045410156
+height = 0.5029297
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6bivr"]
+shading_mode = 0
+albedo_color = Color(1.803205, 1.803205, 0, 1)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_c2l01"]
+radius = 0.045410156
+height = 0.5029297
+
+[node name="Bullet" type="Area3D" unique_id=1058930873]
+script = ExtResource("1_hl25f")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2029046810]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("CapsuleMesh_umvgx")
+surface_material_override/0 = SubResource("StandardMaterial3D_6bivr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=851648567]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_c2l01")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

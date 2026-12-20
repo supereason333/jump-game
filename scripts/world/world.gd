@@ -15,6 +15,7 @@ const ORB_THING:PackedScene = preload("uid://bynjtiidybqg1")
 var radius:float
 
 func _ready() -> void:
+	Global.world = self
 	roof.position.y = Global.world_height
 	radius = $Walls/WallMesh.mesh.top_radius
 	generate_level(Global.world_seed)
@@ -123,3 +124,7 @@ func generate_level(_seed:int) -> void:
 				static_body.add_child.call_deferred(collision_shape)
 
 		# generate enemies:
+
+func add_projectile(projectile:Node3D, lifetime:float = 10.0) -> void:
+	get_tree().create_timer(lifetime).timeout.connect(projectile.queue_free)
+	$Projectiles.add_child(projectile)
