@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="jump game"
+run/main_scene="uid://cnxyuc3d2v502"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 
