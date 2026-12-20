@@ -21,6 +21,7 @@ var spawn_cur := 0
 var all_spawned := false
 
 func _ready() -> void:
+	BgmMngr.start()
 	Global.world = self
 	roof.position.y = Global.world_height
 	radius = $Walls/WallMesh.mesh.top_radius

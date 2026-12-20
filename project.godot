@@ -17,6 +17,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 Global="*uid://xf1j6rgq7xr8"
+BgmMngr="*uid://c33nwtauayewi"
 
 [display]
 

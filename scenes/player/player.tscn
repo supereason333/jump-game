@@ -632,6 +632,70 @@ grow_horizontal = 2
 grow_vertical = 2
 text = "Return to min menu"
 
+[node name="HSlider" type="HSlider" parent="PauseMenu/Control" unique_id=1155225112]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -199.0
+offset_top = -188.0
+offset_right = 205.0
+offset_bottom = -172.0
+grow_horizontal = 2
+grow_vertical = 2
+min_value = -32.0
+max_value = 0.0
+step = 0.1
+
+[node name="VolumeLabel" type="Label" parent="PauseMenu/Control" unique_id=151138148]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -177.0
+offset_top = -161.0
+offset_right = -109.0
+offset_bottom = -138.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "music volume: 0.0"
+
+[node name="Master" type="HSlider" parent="PauseMenu/Control" unique_id=1815893191]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -192.0
+offset_top = -285.0
+offset_right = 212.0
+offset_bottom = -269.0
+grow_horizontal = 2
+grow_vertical = 2
+min_value = -32.0
+max_value = 0.0
+step = 0.1
+
+[node name="MasterVolume" type="Label" parent="PauseMenu/Control" unique_id=702242353]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.5
+offset_top = -258.0
+offset_right = -91.5
+offset_bottom = -235.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "master volume: 0.0"
+
 [node name="RunNode" type="Node" parent="." unique_id=276574463]
 process_mode = 2
 
@@ -641,3 +705,5 @@ process_mode = 2
 [connection signal="resized" from="UI/MarginContainer/HUD/VBoxContainer/HeightMeter/HeightDispDraw" to="UI/MarginContainer/HUD/VBoxContainer/HeightMeter/HeightDispDraw" method="_on_resized"]
 [connection signal="resized" from="UI/MarginContainer/HUD/VBoxContainer/HeightMeter/HeightMax" to="UI/MarginContainer/HUD/VBoxContainer/HeightMeter/HeightMax" method="_on_resized"]
 [connection signal="pressed" from="PauseMenu/Control/Return" to="PauseMenu" method="_on_return_pressed"]
+[connection signal="value_changed" from="PauseMenu/Control/HSlider" to="PauseMenu" method="_volume_changed"]
+[connection signal="value_changed" from="PauseMenu/Control/Master" to="PauseMenu" method="_master_volume_changed"]

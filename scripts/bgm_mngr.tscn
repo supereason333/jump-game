@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://c33nwtauayewi"]
+
+[ext_resource type="Script" uid="uid://bqgo0hm70agre" path="res://scripts/bgm_mngr.gd" id="1_gffem"]
+[ext_resource type="AudioStream" uid="uid://eqo34pv6coog" path="res://assets/bgm/Jeremy Blake - Powerup!.mp3" id="2_eimh1"]
+[ext_resource type="AudioStream" uid="uid://bijuogj03ptif" path="res://assets/bgm/Jeremy Korpas - Sour Rock.mp3" id="3_e0ahx"]
+[ext_resource type="AudioStream" uid="uid://bh3i5d3l7vqem" path="res://assets/bgm/AdhesiveWombat - Night Shade.mp3" id="4_vsvk2"]
+[ext_resource type="AudioStream" uid="uid://cf7w4p21kev0e" path="res://assets/bgm/Kevin MacLeod - 8bit Dungeon Level.mp3" id="5_ys1cw"]
+[ext_resource type="AudioStream" uid="uid://ba1fgjwh86sj6" path="res://assets/bgm/Eric Skiff - Underclocked (underunderclocked mix).mp3" id="6_awud5"]
+
+[node name="BGM" type="Node" unique_id=1399494051]
+script = ExtResource("1_gffem")
+lib = Array[AudioStream]([ExtResource("2_eimh1"), ExtResource("3_e0ahx"), ExtResource("4_vsvk2"), ExtResource("5_ys1cw"), ExtResource("6_awud5")])
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=693996391]
+process_mode = 3
+
+[connection signal="finished" from="AudioStreamPlayer" to="." method="next"]

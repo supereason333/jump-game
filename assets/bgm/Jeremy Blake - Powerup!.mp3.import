@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://eqo34pv6coog"
+path="res://.godot/imported/Jeremy Blake - Powerup!.mp3-74f7ad4dc761b0fe39ebb7249102adc3.mp3str"
+
+[deps]
+
+source_file="res://assets/bgm/Jeremy Blake - Powerup!.mp3"
+dest_files=["res://.godot/imported/Jeremy Blake - Powerup!.mp3-74f7ad4dc761b0fe39ebb7249102adc3.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

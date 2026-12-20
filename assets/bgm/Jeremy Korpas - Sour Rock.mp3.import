@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bijuogj03ptif"
+path="res://.godot/imported/Jeremy Korpas - Sour Rock.mp3-e7c955ab9c55d3dc966c263e3c43b056.mp3str"
+
+[deps]
+
+source_file="res://assets/bgm/Jeremy Korpas - Sour Rock.mp3"
+dest_files=["res://.godot/imported/Jeremy Korpas - Sour Rock.mp3-e7c955ab9c55d3dc966c263e3c43b056.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
