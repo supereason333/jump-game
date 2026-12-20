@@ -41,11 +41,14 @@ var fly_fuel_max := 2.0
 var fly_fuel := fly_fuel_max
 
 var pos_reset_queued := false
-var reset_pos:Vector2
+var reset_pos:Vector3
 
 var storm_amount := 0.0
 
 var default_cam_fov := 75.0
+
+var last_above_grounded:Vector3
+var low_recovering := false
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -83,8 +86,15 @@ func _physics_process(dt: float) -> void:
 		if !storm_damage_timer.is_stopped():
 			storm_damage_timer.stop()
 
+	# low recovery
+	if Global.storm_height - position.y >= 30.0 and !low_recovering:
+		low_recovering = true
+		low_recovery()
+
 	# main movement
 	if is_on_floor():
+		if position.y > Global.storm_height:
+			last_above_grounded = position
 		var target_speed := sprint_speed if Input.is_action_pressed("sprint") else walk_speed
 		var target_velocity := Vector3 (
 			input_dir.x,
@@ -173,6 +183,18 @@ func grapple_to(pos: Vector3, held: Node3D) -> void:
 	grapple_cooldown_timer.start()
 	grappling = false
 
+func low_recovery():
+	var rect:ColorRect = %DarkRect
+	rect.show()
+	await create_tween().tween_property(rect, "color:a", 1, 0.3).finished
+	pos_reset_queued = true
+	reset_pos = last_above_grounded
+	low_recovering = false
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	await create_tween().tween_property(rect, "color:a", 0, 0.3).finished
+	rect.hide()
+
 func is_on_floor() -> bool:
 	if floor_detector.get_overlapping_bodies().size() > 1:
 		return true
@@ -193,3 +215,11 @@ func die() -> void:
 	await t.finished
 	get_tree().paused = false
 	get_tree().change_scene_to_file("uid://cnxyuc3d2v502")
+
+func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
+	if pos_reset_queued:
+		var t:Transform3D = state.transform
+		t.origin = reset_pos
+		state.transform = t
+		state.linear_velocity = Vector3.ZERO
+		pos_reset_queued = false

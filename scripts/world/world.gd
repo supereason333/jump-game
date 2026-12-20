@@ -130,7 +130,7 @@ func generate_level(_seed:int) -> void:
 				static_body.add_child.call_deferred(collision_shape)
 
 	# generate enemies:
-	var enemy_y := 100.0
+	var enemy_y := 70.0
 	while enemy_y < Global.world_height - 100:
 		enemy_y += rand.randf_range(18, 24)
 
@@ -155,7 +155,7 @@ func add_projectile(projectile:Node3D, lifetime:float = 10.0) -> void:
 
 func _physics_process(_delta: float) -> void:
 	if all_spawned: return
-	if player.position.y >= enemy_spawns[spawn_cur].y - 100:
+	if player.position.y >= enemy_spawns[spawn_cur].y - 70:
 		var orb:Node3D = ORB_THING.instantiate()
 		orb.position = enemy_spawns[spawn_cur]
 		entities.add_child(orb)
