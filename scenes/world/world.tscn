@@ -333,4 +333,6 @@ surface_material_override/0 = ExtResource("8_gb53w")
 
 [node name="Entities" type="Node3D" parent="." unique_id=197636788]
 
+[node name="Targets" type="Node3D" parent="." unique_id=1190186606]
+
 [connection signal="body_entered" from="Roof/EndArea" to="Roof/EndArea" method="_on_body_entered"]

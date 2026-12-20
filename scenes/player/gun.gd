@@ -44,6 +44,13 @@ func shoot() -> void:
 		get_tree().create_timer(10).timeout.connect(bullet_hole.queue_free)
 	if collider is HitDetector:
 		var dmg:int = collider.detect()
-		Global.add_score(100 * dmg * dmg)
-		Global.score_mult += clamp(float(dmg - 1) * 0.5, 0, 10)
+		if collider.score == -1:
+			Global.add_score(100 * dmg * dmg)
+		else:
+			Global.add_score(collider.score)
+
+		if collider.score_mult >= 0:
+			Global.score_mult += collider.score_mult
+		else:
+			Global.score_mult += clamp(float(dmg - 1) * 0.5, 0, 10)
 		owner.fly_fuel += 0.25 * dmg

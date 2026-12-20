@@ -51,6 +51,7 @@ var last_above_grounded:Vector3
 var low_recovering := false
 
 func _ready() -> void:
+	Global.player = self
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	health = Global.health
 

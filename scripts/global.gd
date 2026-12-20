@@ -18,6 +18,7 @@ var score := 0:
 			high_score = score
 
 var world:World
+var player:Player
 
 var score_mult := 1.0
 
@@ -28,6 +29,6 @@ func _process(delta: float) -> void:
 		score_mult = 1
 
 func add_score(sco:int) -> void:
-	score_added.emit(sco)
+	score_added.emit(sco * score_mult)
 	@warning_ignore("narrowing_conversion")
 	score += sco * score_mult

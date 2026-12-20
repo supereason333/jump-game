@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://bygae1bx87r1b"]
+
+[ext_resource type="Script" uid="uid://nuvjkxpet27w" path="res://scripts/hit_detector.gd" id="1_3v6iq"]
+[ext_resource type="Script" uid="uid://dupbit377ywba" path="res://scripts/targets/heal_target.gd" id="1_b50q6"]
+[ext_resource type="Material" uid="uid://cbdqdm1et7qy3" path="res://resources/materials/shiny.tres" id="2_2np1a"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_2np1a"]
+radius = 0.72
+
+[sub_resource type="SphereMesh" id="SphereMesh_57621"]
+radius = 0.7
+height = 1.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_olg23"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.33333334, 1, 0.30980393, 0.4509804)
+
+[sub_resource type="SphereMesh" id="SphereMesh_7gdvg"]
+radial_segments = 4
+rings = 1
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_b50q6"]
+radius = 0.7
+
+[sub_resource type="Gradient" id="Gradient_2np1a"]
+offsets = PackedFloat32Array(0, 0.6457565, 1)
+colors = PackedColorArray(0.3019608, 1, 0.27450982, 0.8980392, 0, 0.5058824, 0.043137256, 0.62352943, 1, 0.72731924, 0.14158434, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_b50q6"]
+gradient = SubResource("Gradient_2np1a")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_olg23"]
+inherit_velocity_ratio = 1.0
+spread = 180.0
+initial_velocity_min = 2.0
+initial_velocity_max = 3.0
+gravity = Vector3(0, 0, 0)
+damping_min = 1.0
+damping_max = 1.0
+color_ramp = SubResource("GradientTexture1D_b50q6")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3ftou"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_lepii"]
+material = SubResource("StandardMaterial3D_3ftou")
+radius = 0.2
+height = 0.4
+radial_segments = 4
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_m114p"]
+size = Vector3(0.4, 0.4, 0.4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_umvgx"]
+transparency = 1
+no_depth_test = true
+shading_mode = 0
+albedo_color = Color(0, 1, 0, 0.70980394)
+billboard_mode = 1
+
+[node name="HealTarget" type="StaticBody3D" unique_id=1260361911]
+script = ExtResource("1_b50q6")
+
+[node name="HitDetector" type="Area3D" parent="." unique_id=13358691]
+script = ExtResource("1_3v6iq")
+damage = 0
+score = 250
+metadata/_custom_type_script = "uid://nuvjkxpet27w"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitDetector" unique_id=962685841]
+shape = SubResource("SphereShape3D_2np1a")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1690071147]
+mesh = SubResource("SphereMesh_57621")
+surface_material_override/0 = SubResource("StandardMaterial3D_olg23")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D" unique_id=1551761839]
+mesh = SubResource("SphereMesh_7gdvg")
+surface_material_override/0 = ExtResource("2_2np1a")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=373576201]
+shape = SubResource("SphereShape3D_b50q6")
+
+[node name="DeathParticles" type="GPUParticles3D" parent="." unique_id=1828787648]
+amount = 10
+lifetime = 2.0
+process_material = SubResource("ParticleProcessMaterial_olg23")
+draw_pass_1 = SubResource("SphereMesh_lepii")
+
+[node name="Billboard" type="MeshInstance3D" parent="." unique_id=1698638925]
+mesh = SubResource("BoxMesh_m114p")
+surface_material_override/0 = SubResource("StandardMaterial3D_umvgx")
+
+[connection signal="hit" from="HitDetector" to="." method="_on_hit_detector_hit"]

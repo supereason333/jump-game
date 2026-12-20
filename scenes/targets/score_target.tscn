@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://b2rp1q7vrksvk"]
+
+[ext_resource type="Script" uid="uid://caskcvuxpx2p1" path="res://scripts/targets/score_target.gd" id="1_phfyh"]
+[ext_resource type="Script" uid="uid://nuvjkxpet27w" path="res://scripts/hit_detector.gd" id="2_hf3w0"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_2np1a"]
+radius = 0.72
+
+[sub_resource type="SphereMesh" id="SphereMesh_57621"]
+radius = 0.7
+height = 1.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_olg23"]
+albedo_color = Color(1, 1, 0, 1)
+metallic = 1.0
+roughness = 0.0
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_b50q6"]
+radius = 0.7
+
+[sub_resource type="Gradient" id="Gradient_2np1a"]
+colors = PackedColorArray(1, 1, 0, 0.8980392, 1, 1, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_b50q6"]
+gradient = SubResource("Gradient_2np1a")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_olg23"]
+inherit_velocity_ratio = 1.0
+spread = 180.0
+initial_velocity_min = 2.0
+initial_velocity_max = 3.0
+gravity = Vector3(0, 0, 0)
+damping_min = 1.0
+damping_max = 1.0
+color_ramp = SubResource("GradientTexture1D_b50q6")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3ftou"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="SphereMesh" id="SphereMesh_lepii"]
+material = SubResource("StandardMaterial3D_3ftou")
+radius = 0.2
+height = 0.4
+radial_segments = 4
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_phfyh"]
+size = Vector3(0.4, 0.4, 0.4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l7tbm"]
+transparency = 1
+no_depth_test = true
+shading_mode = 0
+albedo_color = Color(0, 1, 0, 0.70980394)
+billboard_mode = 1
+
+[node name="ScoreTarget" type="StaticBody3D" unique_id=1260361911]
+script = ExtResource("1_phfyh")
+
+[node name="HitDetector" type="Area3D" parent="." unique_id=13358691]
+script = ExtResource("2_hf3w0")
+damage = 0
+score = 1000
+metadata/_custom_type_script = "uid://nuvjkxpet27w"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitDetector" unique_id=962685841]
+shape = SubResource("SphereShape3D_2np1a")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1690071147]
+mesh = SubResource("SphereMesh_57621")
+surface_material_override/0 = SubResource("StandardMaterial3D_olg23")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=373576201]
+shape = SubResource("SphereShape3D_b50q6")
+
+[node name="DeathParticles" type="GPUParticles3D" parent="." unique_id=1828787648]
+amount = 10
+lifetime = 2.0
+process_material = SubResource("ParticleProcessMaterial_olg23")
+draw_pass_1 = SubResource("SphereMesh_lepii")
+
+[node name="Billboard" type="MeshInstance3D" parent="." unique_id=812237726]
+mesh = SubResource("BoxMesh_phfyh")
+surface_material_override/0 = SubResource("StandardMaterial3D_l7tbm")
+
+[connection signal="hit" from="HitDetector" to="." method="_on_hit_detector_hit"]

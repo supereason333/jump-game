@@ -2,11 +2,15 @@ extends Node3D
 class_name World
 
 const ORB_THING:PackedScene = preload("uid://bynjtiidybqg1")
+const HEAL_TARGET:PackedScene = preload("uid://bygae1bx87r1b")
+const SCORE_TARGET:PackedScene = preload("uid://b2rp1q7vrksvk")
+const MULT_TARGET:PackedScene = preload("uid://b3ablhthcoxxx")
 
 @onready var roof:Node3D = $Roof
 @onready var platforms:Node3D = $Platforms
 @onready var entities:Node3D = $Entities
 @onready var player:Player = $Player
+@onready var targets:Node3D = $Targets
 
 @onready var pre_ring:Node3D = $Prebuilt/Ring
 @onready var pre_monkey:Node3D = $Prebuilt/Monkey
@@ -15,6 +19,11 @@ const ORB_THING:PackedScene = preload("uid://bynjtiidybqg1")
 @onready var pre_diamond:Node3D = $Prebuilt/Diamond
 
 var radius:float
+
+var target_spawns:PackedVector3Array
+var target_spawn_type:PackedInt32Array
+var target_spawn_cur := 0
+var target_all_spawned := false
 
 var enemy_spawns:PackedVector3Array
 var spawn_cur := 0
@@ -146,20 +155,56 @@ func generate_level(_seed:int) -> void:
 			))
 
 	spawn_cur = 0
-
 	if enemy_spawns.is_empty():
 		all_spawned = true
+
+	# generate targets
+	var target_y := 50.0
+	while target_y < Global.world_height - 100:
+		target_y += rand.randf_range(25, 50)
+
+		var r := radius * sqrt(rand.randf()) * 0.8
+		var theta := rand.randf_range(0, TAU)
+		var offset := Vector2(0, -1).rotated(theta) * r
+		target_spawns.append(Vector3(
+			offset.x,
+			target_y,
+			offset.y
+		))
+
+		var type := rand.randf()
+		if type <= 0.1:
+			target_spawn_type.append(0)	# heal
+		elif type <= 0.4:
+			target_spawn_type.append(1)	# score
+		else:
+			target_spawn_type.append(2)	# mult
+
 
 func add_projectile(projectile:Node3D, lifetime:float = 10.0) -> void:
 	get_tree().create_timer(lifetime).timeout.connect(projectile.queue_free)
 	$Projectiles.add_child(projectile)
 
 func _physics_process(_delta: float) -> void:
-	if all_spawned: return
-	if player.position.y >= enemy_spawns[spawn_cur].y - 70:
+	if player.position.y >= enemy_spawns[spawn_cur].y - 70 and !all_spawned:
 		var orb:Node3D = ORB_THING.instantiate()
 		orb.position = enemy_spawns[spawn_cur]
 		entities.add_child(orb)
 		spawn_cur += 1
 		if spawn_cur >= enemy_spawns.size():
 			all_spawned = true
+
+	if player.position.y >= target_spawns[target_spawn_cur].y - 70 and !target_all_spawned:
+		var target:Node3D
+		if target_spawn_type[target_spawn_cur] == 0:
+			target = HEAL_TARGET.instantiate()
+		elif target_spawn_type[target_spawn_cur] == 1:
+			target = SCORE_TARGET.instantiate()
+		else:
+			target = MULT_TARGET.instantiate()
+
+		target.position = target_spawns[target_spawn_cur]
+		targets.add_child(target)
+		target_spawn_cur += 1
+		if spawn_cur >= target_spawns.size():
+			target_all_spawned = true
