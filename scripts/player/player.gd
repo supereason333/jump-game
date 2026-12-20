@@ -57,6 +57,7 @@ func _physics_process(dt: float) -> void:
 		Global.max_height = position.y
 		if Global.max_height - Global.storm_max_dist > Global.storm_height:
 			Global.storm_height = position.y - Global.storm_max_dist
+			Global.score_mult += dt * pow(clamp(linear_velocity.y, 0, 30), 0.7) * 0.5
 
 	# storm damage stuff
 	if position.y <= Global.storm_height:

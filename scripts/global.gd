@@ -1,5 +1,7 @@
 extends Node
 
+signal score_added(added:int)
+
 var high_score := 0
 var storm_max_dist := 20
 
@@ -16,3 +18,16 @@ var score := 0:
 			high_score = score
 
 var world:World
+
+var score_mult := 1.0
+
+func _process(delta: float) -> void:
+	if score_mult > 1.0:
+		score_mult -= (pow(score_mult - 1, 2) / 10 + 0.3) * delta
+	else:
+		score_mult = 1
+
+func add_score(sco:int) -> void:
+	score_added.emit(sco)
+	@warning_ignore("narrowing_conversion")
+	score += sco * score_mult

@@ -14,6 +14,7 @@
 [ext_resource type="FontFile" uid="uid://d3b60bowpmv6x" path="res://assets/Stalinist_One/StalinistOne-Regular.ttf" id="9_ugbui"]
 [ext_resource type="Shader" uid="uid://d4hhsecnnre1q" path="res://resources/damage_shader.gdshader" id="10_h17s1"]
 [ext_resource type="Script" uid="uid://kxyqydhyg1rv" path="res://scripts/player/hud/info_box.gd" id="11_fcs02"]
+[ext_resource type="Script" uid="uid://csi2iava4xua7" path="res://scripts/player/hud/score_add_disp.gd" id="12_myrg7"]
 [ext_resource type="Script" uid="uid://d0id46dhvyl4d" path="res://scripts/player/pause_menu.gd" id="13_gx1jg"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_8afob"]
@@ -117,6 +118,18 @@ font_size = 50
 [sub_resource type="LabelSettings" id="LabelSettings_p4ixy"]
 font = ExtResource("9_ugbui")
 font_size = 18
+
+[sub_resource type="LabelSettings" id="LabelSettings_fcs02"]
+font = ExtResource("9_ugbui")
+font_size = 86
+
+[sub_resource type="LabelSettings" id="LabelSettings_myrg7"]
+font = ExtResource("9_ugbui")
+font_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_kvlxm"]
+font = ExtResource("9_ugbui")
+font_size = 42
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qek5x"]
 shader = ExtResource("8_qek5x")
@@ -472,6 +485,62 @@ layout_mode = 2
 text = "29300"
 label_settings = SubResource("LabelSettings_p4ixy")
 
+[node name="ScoreAddDisp" type="Control" parent="UI/MarginContainer/HUD" unique_id=420800989]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("12_myrg7")
+
+[node name="Mult" type="Label" parent="UI/MarginContainer/HUD/ScoreAddDisp" unique_id=1957909104]
+layout_mode = 0
+offset_left = 77.0
+offset_top = 197.18105
+offset_right = 266.0
+offset_bottom = 330.18103
+rotation = -0.20882148
+text = "x7"
+label_settings = SubResource("LabelSettings_fcs02")
+
+[node name="Control" type="Control" parent="UI/MarginContainer/HUD/ScoreAddDisp/Mult" unique_id=839249386]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -133.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Decimal" type="Label" parent="UI/MarginContainer/HUD/ScoreAddDisp/Mult/Control" unique_id=915996068]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -60.0
+offset_right = 80.0
+offset_bottom = -30.0
+grow_vertical = 0
+size_flags_horizontal = 0
+size_flags_vertical = 8
+text = ".234"
+label_settings = SubResource("LabelSettings_myrg7")
+
+[node name="Add" type="Label" parent="UI/MarginContainer/HUD/ScoreAddDisp" unique_id=420747519]
+visible = false
+layout_mode = 0
+offset_left = 78.0
+offset_top = 312.18103
+offset_right = 242.0
+offset_bottom = 375.18103
+rotation = -0.21149483
+text = "+100"
+label_settings = SubResource("LabelSettings_kvlxm")
+
+[node name="HideTimer" type="Timer" parent="UI/MarginContainer/HUD/ScoreAddDisp" unique_id=1305809901]
+one_shot = true
+
 [node name="Shaders" type="CanvasLayer" parent="." unique_id=2052487401]
 
 [node name="Screenshot" type="Sprite2D" parent="Shaders" unique_id=459842500]
@@ -566,4 +635,5 @@ process_mode = 2
 [connection signal="resized" from="UI/MarginContainer/HUD/VBoxContainer/HeightMeter" to="UI/MarginContainer/HUD/VBoxContainer/HeightMeter" method="_on_resized"]
 [connection signal="resized" from="UI/MarginContainer/HUD/VBoxContainer/HeightMeter/HeightDispDraw" to="UI/MarginContainer/HUD/VBoxContainer/HeightMeter/HeightDispDraw" method="_on_resized"]
 [connection signal="resized" from="UI/MarginContainer/HUD/VBoxContainer/HeightMeter/HeightMax" to="UI/MarginContainer/HUD/VBoxContainer/HeightMeter/HeightMax" method="_on_resized"]
+[connection signal="timeout" from="UI/MarginContainer/HUD/ScoreAddDisp/HideTimer" to="UI/MarginContainer/HUD/ScoreAddDisp/Add" method="hide"]
 [connection signal="pressed" from="PauseMenu/Control/Return" to="PauseMenu" method="_on_return_pressed"]
