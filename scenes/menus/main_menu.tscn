@@ -154,7 +154,7 @@ offset_left = 23.0
 offset_top = 20.0
 offset_right = 745.0
 offset_bottom = 66.0
-text = "Last: 1000, 023"
+text = "Last: 1000, 023, 00:00"
 label_settings = SubResource("LabelSettings_6bivr")
 
 [connection signal="pressed" from="PlayButton" to="." method="_on_play_button_pressed"]

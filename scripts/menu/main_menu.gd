@@ -17,7 +17,7 @@ func _ready() -> void:
 	$ScoreLabel.text = "High score: %d, Level: %d" % [Global.high_score, Global.max_level]
 	if Global.score:
 		$LastScore.show()
-		$LastScore.text = "Last: %d, %d" % [Global.score, Global.level]
+		$LastScore.text = "Last: %d, %d, %s" % [Global.score, Global.level, Player.format_time(Global.timer)]
 
 func _on_play_button_pressed() -> void:
 	Global.level = 1
@@ -26,4 +26,5 @@ func _on_play_button_pressed() -> void:
 	Global.storm_height = -10
 	Global.score = 0
 	Global.health = 5
+	Global.timer = 0
 	get_tree().change_scene_to_file("uid://bq12qxlbwqlyj")

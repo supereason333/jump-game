@@ -140,6 +140,13 @@ font_size = 20
 font = ExtResource("9_ugbui")
 font_size = 42
 
+[sub_resource type="LabelSettings" id="LabelSettings_4durn"]
+font = ExtResource("9_ugbui")
+
+[sub_resource type="LabelSettings" id="LabelSettings_nb7uy"]
+font = ExtResource("9_ugbui")
+font_size = 35
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qek5x"]
 shader = ExtResource("8_qek5x")
 shader_parameter/enabled = true
@@ -270,6 +277,10 @@ color_gradient = SubResource("Gradient_1yooq")
 one_shot = true
 
 [node name="StormDamageTimer" type="Timer" parent="Timers" unique_id=1229996326]
+one_shot = true
+
+[node name="RecoveryCooldown" type="Timer" parent="Timers" unique_id=479833661]
+wait_time = 5.0
 one_shot = true
 
 [node name="StormOverlay" type="CanvasLayer" parent="." unique_id=445646540]
@@ -552,6 +563,31 @@ offset_bottom = 427.0
 rotation = -0.21149483
 text = "+100"
 label_settings = SubResource("LabelSettings_kvlxm")
+
+[node name="TimerBox" type="VBoxContainer" parent="UI/MarginContainer/HUD" unique_id=322213029]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -42.0
+offset_top = -50.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="GlobalTimerLabel" type="Label" parent="UI/MarginContainer/HUD/TimerBox" unique_id=2110401324]
+unique_name_in_owner = true
+layout_mode = 2
+text = "00:00"
+label_settings = SubResource("LabelSettings_4durn")
+horizontal_alignment = 2
+
+[node name="TimerLabel" type="Label" parent="UI/MarginContainer/HUD/TimerBox" unique_id=635001503]
+unique_name_in_owner = true
+layout_mode = 2
+text = "00:00"
+label_settings = SubResource("LabelSettings_nb7uy")
 
 [node name="Shaders" type="CanvasLayer" parent="." unique_id=2052487401]
 

@@ -12,6 +12,12 @@ signal health_changed(health:int)
 @onready var storm_overlay:ColorRect = %StormOverlay
 @onready var damage_shader:ColorRect = %DamageShader
 @onready var storm_damage_timer:Timer = $Timers/StormDamageTimer
+@onready var recovery_cooldown:Timer = $Timers/RecoveryCooldown
+
+@onready var timer_label:Label = %TimerLabel
+@onready var global_timer_label:Label = %GlobalTimerLabel
+
+var timer := 0.0
 
 var health := 5:
 	set(value):
@@ -88,8 +94,9 @@ func _physics_process(dt: float) -> void:
 			storm_damage_timer.stop()
 
 	# low recovery
-	if Global.storm_height - position.y >= 30.0 and !low_recovering:
+	if Global.storm_height - position.y >= 30.0 and !low_recovering and recovery_cooldown.is_stopped():
 		low_recovering = true
+		recovery_cooldown.start()
 		low_recovery()
 
 	# main movement
@@ -139,6 +146,13 @@ func _physics_process(dt: float) -> void:
 		if hook_return.position.distance_squared_to(global_position) <= 1:
 			hook_return.hide()
 			hook_return = null
+
+func _process(delta: float) -> void:
+	timer += delta
+	Global.timer += delta
+
+	timer_label.text = format_time(timer)
+	global_timer_label.text = format_time(Global.timer)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED: return
@@ -197,6 +211,7 @@ func low_recovery():
 	await get_tree().physics_frame
 	await create_tween().tween_property(rect, "color:a", 0, 0.3).finished
 	rect.hide()
+	low_recovering = false
 
 func is_on_floor() -> bool:
 	if floor_detector.get_overlapping_bodies().size() > 1:
@@ -226,3 +241,9 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 		state.transform = t
 		state.linear_velocity = Vector3.ZERO
 		pos_reset_queued = false
+
+static func format_time(time: float) -> String:
+	var total := int(time)
+	var minutes := total / 60
+	var seconds := total % 60
+	return "%02d:%02d" % [minutes, seconds]

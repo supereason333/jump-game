@@ -8,11 +8,25 @@ func _input(event: InputEvent) -> void:
 		visible = !visible
 		if visible:
 			get_tree().paused = true
+			$Control.show()
+			$ColorRect.show()
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		else:
 			get_tree().paused = false
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
+	if event.is_action_pressed("pause_no_ui"):
+		visible = !visible
+		if visible:
+			get_tree().paused = true
+			$Control.hide()
+			$ColorRect.hide()
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		else:
+			get_tree().paused = false
+			$Control.show()
+			$ColorRect.show()
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func _on_return_pressed() -> void:
 	get_tree().paused = false

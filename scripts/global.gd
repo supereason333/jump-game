@@ -28,6 +28,8 @@ var score := 0:
 var world:World
 var player:Player
 
+var timer := 0.0
+
 var score_mult := 1.0
 
 func _process(delta: float) -> void:
